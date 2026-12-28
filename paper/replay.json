@@ -1,0 +1,58 @@
+{
+  "note": "Second run of the three programs, each in a separate folder that held only the pinned input files. The fields stdout hold the last line of the output, and the hashes are those of the whole output.",
+  "runs": [
+    {
+      "command": "python3 compute.py",
+      "exit_code": 0,
+      "inputs": {
+        "compute.py": "4e8eef7ff58bdc3f762fd6a0a8e2af5cbe5ade0547972fec82f001e26327cde1",
+        "certificate.py": "ddae97424f2b4d39d2938340ff4b2545357f3a27e9ca1bdcc6704cdb72d16156",
+        "certificate_table.json": "7181b1a33fee14ac97dd15ddff1342b12de83764b6301983481975d3525a1403",
+        "ouropen_emit.py": "f5a947a8a647e84e2a21dee47c8337de977d36fbbb3e87255c241f7c8753f99d",
+        "figures/braids.json": "63d4c091fd6d905a9ab6ca3ffb4ccfb606481eceb1aa9a384d8575ae22682006",
+        "figures/covers.json": "c0eb6eeb79d4c5073f2b44db0b14416f7f8e881dd18881b5462ab9e44d4e3ae3"
+      },
+      "stdout_sha256": "832f94a1f7957815156ab1dfca75a6fa659b7a8a1f91b38b5bdbd4d934012ef3",
+      "stored_output": "compute.out",
+      "stored_output_sha256": "832f94a1f7957815156ab1dfca75a6fa659b7a8a1f91b38b5bdbd4d934012ef3",
+      "identical": true,
+      "stdout": "ALL CHECKS PASSED",
+      "date": "2026-12-28",
+      "platform": "Linux, x86_64",
+      "python": "3.11.2",
+      "numbers_json_sha256": "1418d999189263211c9b083eadaf9e6c11c3bed8ee24022968156b24f3daa661"
+    },
+    {
+      "command": "python3.13 certificate.py",
+      "exit_code": 0,
+      "inputs": {
+        "certificate.py": "ddae97424f2b4d39d2938340ff4b2545357f3a27e9ca1bdcc6704cdb72d16156",
+        "certificate_table.json": "7181b1a33fee14ac97dd15ddff1342b12de83764b6301983481975d3525a1403"
+      },
+      "stdout_sha256": "dfa3e224e75e27e7d6cfaae62c64a73a0b686178f3e80c2086f88670aa72a40c",
+      "stored_output": "certificate.out",
+      "stored_output_sha256": "dfa3e224e75e27e7d6cfaae62c64a73a0b686178f3e80c2086f88670aa72a40c",
+      "identical": true,
+      "stdout": "FINITE CHECK PASSED",
+      "date": "2026-12-27",
+      "platform": "macOS, arm64",
+      "python": "3.13.5"
+    },
+    {
+      "command": "python3.13 recheck.py",
+      "exit_code": 0,
+      "inputs": {
+        "recheck.py": "57f32509ba663e958e92af0d2ef5f5321144bd49189e0cf8e5ea329840745ee4",
+        "certificate_table.json": "7181b1a33fee14ac97dd15ddff1342b12de83764b6301983481975d3525a1403"
+      },
+      "stdout_sha256": "485d3e8383cc38beab464611c4c7111d4b3c6aa87fa57fc681639c7bae9f7a91",
+      "stored_output": "recheck.out",
+      "stored_output_sha256": "485d3e8383cc38beab464611c4c7111d4b3c6aa87fa57fc681639c7bae9f7a91",
+      "identical": true,
+      "stdout": "SECOND CHECK PASSED",
+      "date": "2026-12-27",
+      "platform": "macOS, arm64",
+      "python": "3.13.5"
+    }
+  ]
+}

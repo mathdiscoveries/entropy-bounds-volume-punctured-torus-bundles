@@ -1,0 +1,33 @@
+# Programs of the paper
+
+These are the programs of the paper, with the files they read and write. The Lean proofs are in the folder above and do not use them.
+
+| Program | What it does | Named in | Time |
+| --- | --- | --- | --- |
+| `paper/certificate.py` | The finite check behind the bound for bundles, and helper computations. | Section 6 | used by `compute.py` |
+| `paper/compute.py` | Constants of the paper, the finite check, and numerical tests. | Sections 10, 12 | 3 s |
+| `paper/ouropen_emit.py` | Zero-dependency value emitter for hermetic `compute.py` scripts. | not named in the text | used by `compute.py` |
+| `paper/recheck.py` | A second, separate check of the finite table. | Section 6 | not run for this page |
+
+## What rests on a program
+
+Programs may also serve as cross-checks. A cross-check repeats a result established independently.
+
+| Statement | Proof and assumptions | Program and role |
+| --- | --- | --- |
+| The table satisfies \|Q - Q'\| <= 2P in the 36 triples (x,6,z), and the cost of each of the 46655 windows other than (1,1,1,1,1,1) is at most -1/200. | The full claim relies on a certificate. Checked by certificate.py in integer arithmetic with outward rounding. Lean proves its own version of this check with another table. | `paper/compute.py`<br>`paper/certificate.py`<br>`paper/recheck.py`, not run for this page; `recheck.out` is what it printed in an earlier run |
+
+## How to run
+
+Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
+These records are from earlier runs that were not repeated for this page: `certificate.out`, `recheck.out`.
+They need Python 3 and no other package.
+
+These files belong to the edition 2026-12-28-v3 of the paper.
+
+## Checksums
+
+`SHA256SUMS` lists every file here; check with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
+
+- `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `1418d999189263211c9b083eadaf9e6c11c3bed8ee24022968156b24f3daa661`; of this copy: `a17cd895a429df538cca758459b186e5a6654f32e71a4dac5e12ad36f70b236f`.
+- `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. SHA-256 of the original: `f5a947a8a647e84e2a21dee47c8337de977d36fbbb3e87255c241f7c8753f99d`; of this copy: `941c61859267edf4387ad4a1dba83687dce4241a965b7f071ce4a191ed51f254`.
