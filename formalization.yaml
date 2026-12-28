@@ -1,0 +1,452 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Proof of the Kin-Kojima-Takasawa entropy-volume conjecture for once-punctured torus bundles"
+  description: "For A in SL(2,ℤ) with |trace A| ≥ 3, the once-punctured torus bundle M_A satisfies vol(M_A) ≤ c₀ log λ(A), where c₀ = v_tet/log((1+√5)/2) and v_tet is the regular ideal tetrahedron volume. Equality holds exactly for GL(2,ℤ) conjugates of ±(LR)ᵏ with k ≥ 1. The minimum of log λ(A)/vol(M_A) is 1/c₀, the first equality of Kin, Kojima and Takasawa’s Conjecture 5.4. For the three-punctured disc, take 3-braids whose closure together with the axis has hyperbolic complement X. The minimum of log λ(B)/vol(X), with λ(B) the stretch factor of the braid matrix B, is 1/(2c₀), attained at s₁ s₂⁻¹. The classical entropy interpretation lies outside Lean. Every hyperbolic closed 3-braid K satisfies vol(K) < 4c₀ arsinh(√(det K)/2) with optimal c₀. Hyperbolic closed 5-braids have unbounded volume even at determinant zero. Lean proves all 8 compared theorems under explicit published hypotheses, five for the torus, seven for the disc and ten in total. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/entropy-bounds-volume-punctured-torus-bundles"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.GT", "math.DS"]
+  msc2020: ["57K32", "57K10", "57K14", "57K20", "37B40"]
+
+sources:
+  - title: "Proof of the Kin-Kojima-Takasawa entropy-volume conjecture for once-punctured torus bundles"
+    authors: ["Tyler B. Hughes"]
+    id: "https://doi.org/10.5281/zenodo.25713991"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25713991"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion write-up. It states and proves parts (A) to (D), a uniform gap, the second equality of the conjecture of Kin, Kojima and Takasawa, a comparison with 2π log det K, and explicit closed 3-braids and 5-braids. The package proves these results from the published theorems that it takes as hypotheses. It proves the second equality only for braid words and their matrices, in kin_kojima_takasawa_punctured_disc. That the words in this theorem are the pseudo-Anosov classes, and that the matrices give their entropy, is classical and not proved in Lean. The route of the Lean proof is described in sources/lean-proof.md. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/entropy-bounds-volume-punctured-torus-bundles."
+  - title: "Entropy vs volume for pseudo-Anosov maps"
+    authors: ["Eiko Kin", "Sadayoshi Kojima", "Mitsuhiko Takasawa"]
+    id: "https://arxiv.org/abs/0812.2941"
+    type: paper
+    location: "Conjecture 5.4 and Proposition 5.3, arXiv:0812.2941v1"
+    relationship: formalizes
+    author_endorsement: n/a
+    note: "The theorem kin_kojima_takasawa_punctured_torus formalizes and proves the first equality of Conjecture 5.4. Part (A) also proves Proposition 5.3 again, which gives the bound for the monodromies L^a R^b with a, b ≥ 1. The theorem kin_kojima_takasawa_punctured_disc proves the second equality, for the disc with three punctures, in terms of braids and matrices. The package does not prove that the matrices give the entropy or which braids are pseudo-Anosov."
+  - title: "On canonical triangulations of once-punctured torus bundles and two-bridge link complements"
+    authors: ["François Guéritaud", "David Futer"]
+    id: "https://doi.org/10.2140/gt.2006.10.1239"
+    type: paper
+    location: "Proposition 2.1, Theorem 1.1, Sections 3 and 4, and Theorem B.1 in the appendix by Futer, Geometry & Topology 10 (2006) 1239-1284, arXiv:math/0406242"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The written proof of part (A) invokes Guéritaud’s Proposition 2.1 for the positive-word reduction (sources/proof.md, Sections 4 and 8, G1). In Words.lean, exists_isConj_wordMat proves existence directly for trace at least 3 in SL(2, ℤ). The conjugate word in L and R contains both letters. This argument does not require uniqueness. The layered triangulation with its angles, hyperbolicity and Futer’s volume bounds remain three explicit hypotheses. Theorem B.1 also gives sharpness in part (A)."
+  - title: "Cusp areas of Farey manifolds and applications to knot theory"
+    authors: ["David Futer", "Efstratia Kalfagianni", "Jessica S. Purcell"]
+    id: "https://doi.org/10.1093/imrn/rnq037"
+    type: paper
+    location: "Theorems 5.1, 5.2, 5.5 and 5.6, Int. Math. Res. Not. 2010, no. 23, 4434-4497, arXiv:0808.2716"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Three hypotheses of this package, Theorems 5.2, 5.5 and 5.6: hyperbolicity of a closed 3-braid with and without its axis, and volume bounds for closed 3-braids. The written proof in sources/proof.md also takes the normal form of 3-braids from Theorem 5.1. The Lean proof does not use that theorem: closedBraid_volume_lt gets from Theorem 5.5 that a braid with a hyperbolic closure is generic. The lower bound in Theorem 5.6 also shows, with the determinants of the links W_n, that c₀ cannot be lowered in part (B). In Lean, volume_gt_of_isConj applies this lower bound to the powers (s₁^a s₂^{-b})ⁿ with a, b ≥ 1 and n ≥ 2, and c0_le_of_bound proves that c₀ cannot be lowered, with Mostow-Prasad rigidity as a second hypothesis. The statements were read in the arXiv version."
+  - title: "Hyperbolic geometry: The first 150 years"
+    authors: ["John W. Milnor"]
+    id: "https://doi.org/10.1090/S0273-0979-1982-14958-8"
+    type: paper
+    location: "Bull. Amer. Math. Soc. 6 (1982) 9-24, read only in the zbMATH review by Karl Strubecker"
+    relationship: background
+    author_endorsement: n/a
+    note: "A hypothesis of this package: the volume of an ideal tetrahedron."
+  - title: "Strong rigidity of Q-rank 1 lattices"
+    authors: ["Gopal Prasad"]
+    id: "https://doi.org/10.1007/BF01418789"
+    type: paper
+    location: "Invent. Math. 21 (1973) 255-286"
+    relationship: background
+    author_endorsement: n/a
+    note: "A hypothesis of this package: Mostow-Prasad rigidity, used in dimension 3."
+  - title: "The Geometry and Topology of Three-Manifolds"
+    authors: ["William P. Thurston"]
+    id: "https://library.slmath.org/books/gt3m/PDF/6.pdf"
+    type: other
+    location: "Lecture notes, Princeton University, 1980, Theorem 6.5.6 in the electronic version 1.1"
+    relationship: background
+    author_endorsement: n/a
+    note: "A hypothesis of this package: the volume decreases under Dehn filling."
+  - title: "A Primer on Mapping Class Groups"
+    authors: ["Benson Farb", "Dan Margalit"]
+    id: "https://doi.org/10.1515/9781400839049"
+    type: book
+    location: "Princeton University Press, 2012, ISBN 978-0-691-14794-9"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "We use Proposition 2.7 as quoted in Jules Martel, Example 2.5. The book itself was not read. The hypothesis FarbMargalitFourPunctures expresses the following consequence in terms of lifts. Among the orientation-preserving homeomorphisms of the four-punctured sphere (ℝ² - ℤ²) / (x ~ ± x + 2n) that fix the puncture below 0, the action on slopes determines the isotopy class. This is the injectivity in the description of this mapping class group in the book, and axisComplement_homeomorph uses it, for every nonempty word on three strands, in place of a step on the monodromy in the written proof in sources/proof.md. That step also lifts half twists to Dehn twists, where Lean constructs explicit lifts in hasLift_letterHomeo. For part (D) the written proof uses the bigon criterion and Thurston's construction from the book. The Lean proof uses neither: exists_five_braids has other 5-braids and a double cover."
+  - title: "Normalized entropy versus volume for pseudo-Anosovs"
+    authors: ["Sadayoshi Kojima", "Greg McShane"]
+    id: "https://doi.org/10.2140/gt.2018.22.2403"
+    type: paper
+    location: "Theorem 1, Geometry & Topology 22 (2018) 2403-2426, arXiv:1411.6350"
+    relationship: background
+    author_endorsement: n/a
+    note: "A bound of volume by entropy for all surfaces, with the constant 3π|χ| in place of c₀ for the once-punctured torus."
+  - title: "The determinant and volume of 2-bridge links and alternating 3-braids"
+    authors: ["Stephan D. Burton"]
+    id: "https://arxiv.org/abs/1704.02344"
+    type: paper
+    location: "Theorem 4.1, arXiv:1704.02344"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The bound vol(K) < 2π log det(K) for alternating closed 3-braids. The theorem three_braid_volume_lt_two_pi_log_det extends it to 3-braids that are not alternating: with nine published theorems as hypotheses, it proves the bound for every hyperbolic closed 3-braid K with det K ≥ 3, alternating or not. The proof uses part (B)."
+  - title: "Volume bounds for weaving knots"
+    authors: ["Abhijit Champanerkar", "Ilya Kofman", "Jessica S. Purcell"]
+    id: "https://doi.org/10.2140/agt.2016.16.3301"
+    type: paper
+    location: "Corollary 3.7, Algebraic & Geometric Topology 16 (2016) 3301-3323, arXiv:1506.04139"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "The volume per crossing of the links W_n tends to 2 v_tet. With the known determinants this is the limit in part (C), which tendsto_volume_weave in PartC.lean proves again by the upper bound of part (B) and the lower bound of Futer, Kalfagianni and Purcell."
+  - title: "Geometrically and diagrammatically maximal knots"
+    authors: ["Abhijit Champanerkar", "Ilya Kofman", "Jessica S. Purcell"]
+    id: "https://doi.org/10.1112/jlms/jdw062"
+    type: paper
+    location: "Conjecture 1.10, J. London Math. Soc. 94 (2016) 883-908, arXiv:1411.7915"
+    relationship: background
+    author_endorsement: n/a
+    note: "The conjecture vol(K) < 2π log det(K) for alternating hyperbolic links."
+  - title: "Dehn filling, volume, and the Jones polynomial"
+    authors: ["David Futer", "Efstratia Kalfagianni", "Jessica S. Purcell"]
+    id: "https://arxiv.org/abs/math/0612138"
+    type: paper
+    location: "Theorem 1.1, J. Differential Geom. 78 (2008) 429-464"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Volume bounds for long Dehn fillings. The first written proof of parts (C) and (D), in sources/proof.md, uses them for powers of a braid. The companion paper and the Lean proof do not. In Lean, c0_le_of_bound, tendsto_volume_weave and exists_five_braids take the lower bound of the volume from the hypothesis FKPThreeBraidVolume, a theorem of the same authors on closed 3-braids, and exists_five_braids also uses a double cover."
+  - title: "Alexander polynomial, finite type invariants and volume of hyperbolic knots"
+    authors: ["Efstratia Kalfagianni"]
+    id: "https://doi.org/10.2140/agt.2004.4.1111"
+    type: paper
+    location: "Corollary 1.1, Algebraic & Geometric Topology 4 (2004) 1111-1123, arXiv:math/0411384"
+    relationship: background
+    author_endorsement: n/a
+    note: "Hyperbolic knots of large volume with trivial Alexander polynomial, without control of the number of strands."
+  - title: "Alexander polynomials and hyperbolic volume of arborescent links"
+    authors: ["Alexander Stoimenow"]
+    id: "https://arxiv.org/abs/0712.0866"
+    type: paper
+    location: "Theorem 8.1, arXiv:0712.0866"
+    relationship: background
+    author_endorsement: n/a
+    note: "Hyperbolic arborescent knots of large volume with a prescribed Alexander polynomial."
+  - title: "Generators for the hyperelliptic Torelli group and the kernel of the Burau representation at t = -1"
+    authors: ["Tara Brendle", "Dan Margalit", "Andrew Putman"]
+    id: "https://doi.org/10.1007/s00222-014-0537-9"
+    type: paper
+    location: "Theorem C, Invent. Math. 200 (2015) 263-310, arXiv:1211.4018"
+    relationship: background
+    author_endorsement: n/a
+    note: "Generators of the kernel that contains the 5-braid of part (D) in sources/proof.md. The companion paper and the Lean proof use other braids."
+  - title: "Graphs, determinants of knots and hyperbolic volume"
+    authors: ["Alexander Stoimenow"]
+    id: "https://doi.org/10.2140/pjm.2007.232.423"
+    type: paper
+    location: "Theorem 2.9, Pacific J. Math. 232 (2007) 423-451"
+    relationship: background
+    author_endorsement: n/a
+    note: "Volume and determinant of alternating links, with the Borromean rings, the case W_3, as an example."
+  - title: "The Vol-Det conjecture for highly twisted alternating links"
+    authors: ["Andrei Egorov", "Andrei Vesnin"]
+    id: "https://arxiv.org/abs/2411.11711"
+    type: paper
+    location: "Theorems 1 and 3, arXiv:2411.11711"
+    relationship: background
+    author_endorsement: n/a
+    note: "The bound vol(K) < 2π log det(K) for alternating links with more than eight twists and enough crossings."
+  - title: "A construction of pseudo-Anosov homeomorphisms"
+    authors: ["Robert C. Penner"]
+    id: "https://doi.org/10.1090/S0002-9947-1988-0930079-9"
+    type: paper
+    location: "Trans. Amer. Math. Soc. 310 (1988) 179-197, abstract only"
+    relationship: background
+    author_endorsement: n/a
+    note: "Background for part (D) in sources/proof.md. The Lean proof does not use pseudo-Anosov maps."
+  - title: "Hyperbolic structures on 3-manifolds, II: Surface groups and 3-manifolds which fiber over the circle"
+    authors: ["William P. Thurston"]
+    id: "https://arxiv.org/abs/math/9801045"
+    type: paper
+    location: "Theorem 0.1, arXiv:math/9801045"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Hyperbolicity of mapping tori of pseudo-Anosov maps. The proof of part (D) in sources/proof.md uses it to show that the mapping torus of its 5-braid is hyperbolic. The companion paper and the Lean proof do not. Lean proves exists_five_braids with other 5-braids: by fiveWord_volume, the complements of their closures have twice the volume of hyperbolic complements of closed 3-braids."
+  - title: "Braids, Links, and Mapping Class Groups"
+    authors: ["Joan S. Birman"]
+    id: "https://doi.org/10.1515/9781400881420"
+    type: book
+    location: "Annals of Mathematics Studies 82, Princeton University Press, 1974"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The Burau representation and the Alexander polynomial of a closed braid. The written proof in sources/proof.md evaluates this formula at t = -1, for an odd number of strands, and gets from it the determinants in parts (B), (C) and (D). The Lean proof computes the determinant from the diagram: linkDet_three does this for closed 3-braids, and linkDet_five, by an integer colouring, for 5-braids other than those of the written proof."
+  - title: "Some evaluations of Jones polynomials for certain families of weaving knots"
+    authors: ["Sahil Joshi", "Komal Negi", "Madeti Prabhakar"]
+    id: "https://arxiv.org/abs/2206.03157"
+    type: paper
+    location: "Theorem 2.5, arXiv:2206.03157"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "A closed formula for the determinants of the links W_n. The theorem linkDet_weave in PartC.lean proves this formula from the diagram, for use in part (C)."
+  - title: "Determinants of twisted generalized hybrid weaving knots"
+    authors: ["Sahil Joshi", "Madeti Prabhakar"]
+    id: "https://arxiv.org/abs/2207.14089"
+    type: paper
+    location: "Corollary 1, arXiv:2207.14089"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "The same determinants as Lucas numbers minus two. The theorem linkDet_weave in PartC.lean proves them in the form g^(2n) + g^(-2n) - 2."
+  - title: "Colored HOMFLY-PT polynomials of quasi-alternating 3-braid knots"
+    authors: ["Vivek Kumar Singh", "Nafaa Chbili"]
+    id: "https://doi.org/10.1016/j.nuclphysb.2022.115800"
+    type: paper
+    location: "Remark 2, Nucl. Phys. B 980 (2022) 115800, arXiv:2202.09169"
+    relationship: background
+    author_endorsement: n/a
+    note: "It recalls the Lucas formula for the determinants of the links W_n."
+  - title: "Properties of closed 3-braids"
+    authors: ["Alexander Stoimenow"]
+    id: "https://arxiv.org/abs/math/0606435"
+    type: paper
+    location: "Corollary 4.1, arXiv:math/0606435"
+    relationship: background
+    author_endorsement: n/a
+    note: "Finiteness of 3-braid links with a nonzero Alexander polynomial of given degree."
+  - title: "Semi-adequate closed braids and volume"
+    authors: ["Adam Giambrone"]
+    id: "https://arxiv.org/abs/1406.7337"
+    type: paper
+    location: "Theorem 1.2, Topology Appl. 198 (2016) 1-21, arXiv:1406.7337"
+    relationship: background
+    author_endorsement: n/a
+    note: "Volume bounds for certain closed 3-braids by the length of a normal form."
+  - title: "Approximations to the volume of hyperbolic knots"
+    authors: ["Stefan Friedl", "Nicholas Jackson"]
+    id: "https://arxiv.org/abs/1102.3742"
+    type: paper
+    location: "arXiv:1102.3742, full text"
+    relationship: background
+    author_endorsement: n/a
+    note: "Computations and heuristics on volume and determinant."
+  - title: "Mahler measure and the Vol-Det Conjecture"
+    authors: ["Abhijit Champanerkar", "Ilya Kofman", "Matilde Lalín"]
+    id: "https://doi.org/10.1112/jlms.12200"
+    type: paper
+    location: "Theorem 3, J. London Math. Soc. 99 (2019) 872-900, arXiv:1805.05490"
+    relationship: background
+    author_endorsement: n/a
+    note: "The bound vol(K) < 2π log det(K) for almost all members of certain sequences of alternating links."
+  - title: "A kernel of a braid group representation yields a knot with trivial knot polynomials"
+    authors: ["Tetsuya Ito"]
+    id: "https://doi.org/10.1007/s00209-015-1426-7"
+    type: paper
+    location: "Theorem 1, Math. Z. 280 (2015) 347-353, arXiv:1402.2028"
+    relationship: background
+    author_endorsement: n/a
+    note: "Hyperbolic knots of large genus and fixed braid index, from a normal subgroup of the braid group."
+  - title: "Computation of volume"
+    authors: ["John W. Milnor"]
+    id: "https://library.slmath.org/books/gt3m/PDF/7.pdf"
+    type: other
+    location: "In Thurston's lecture notes, 1980, Theorem 7.2.1 in the electronic version 1.1"
+    relationship: background
+    author_endorsement: n/a
+    note: "The volume of an ideal tetrahedron, with a proof. The companion paper cites this chapter."
+  - title: "Discrete conformal maps and ideal hyperbolic polyhedra"
+    authors: ["Alexander I. Bobenko", "Ulrich Pinkall", "Boris Springborn"]
+    id: "https://doi.org/10.2140/gt.2015.19.2155"
+    type: paper
+    location: "Section 4.2, Geometry & Topology 19 (2015) 2155-2215, arXiv:1005.2698"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The maximum of volume plus a linear function of the angles of an ideal tetrahedron, as a function of the logarithms of the weights. The companion paper uses this function. In sources/proof.md it is the function F, which bounds the volume in part (A). Lean defines it as tetBound, the supremum over positive angles with sum π. The proof of wordMat_volume bounds the term of each tetrahedron by energy_le_tetBound, for positive edge weights."
+  - title: "Entropy versus volume via Heegaard diagrams"
+    authors: ["Yi Liu"]
+    id: "https://arxiv.org/abs/2312.14255"
+    type: paper
+    location: "Section 1, Geometry & Topology 30 (2026) 1515-1573, arXiv:2312.14255"
+    relationship: background
+    author_endorsement: n/a
+    note: "Bounds of entropy by volume, the other direction, for certain closed fibred manifolds."
+  - title: "The Lorenz braid index and hyperbolic volume"
+    authors: ["Thiago de Paiva", "Connie On Yu Hui", "José Andrés Rodríguez Migueles"]
+    id: "https://arxiv.org/abs/2609.14931"
+    type: paper
+    location: "Section 1, arXiv:2609.14931"
+    relationship: background
+    author_endorsement: n/a
+    note: "The remark that the braid index alone does not bound the volume of a link."
+  - title: "Braids: a survey"
+    authors: ["Joan S. Birman", "Tara E. Brendle"]
+    id: "https://arxiv.org/abs/math/0409205"
+    type: paper
+    location: "Section 4.2, Handbook of Knot Theory (2005) 19-103, arXiv:math/0409205"
+    relationship: background
+    author_endorsement: n/a
+    note: "The reduced Burau matrices and the formula for the Alexander polynomial of a closed braid."
+  - title: "Scalar curvature, volume, and Weil-Petersson translation length"
+    authors: ["Cameron Gates Rudd"]
+    id: "https://arxiv.org/abs/2610.21885"
+    type: paper
+    location: "Theorem 1, arXiv:2610.21885"
+    relationship: background
+    author_endorsement: n/a
+    note: "A better constant than that of Kojima and McShane, for closed surfaces only."
+  - title: "On the set of normalized dilatations of fully-punctured pseudo-Anosov maps"
+    authors: ["Chi Cheuk Tsang"]
+    id: "https://arxiv.org/abs/2306.10245"
+    type: paper
+    location: "Theorem 1.7, arXiv:2306.10245"
+    relationship: background
+    author_endorsement: n/a
+    note: "A bound for the number of tetrahedra in a veering triangulation by the normalized dilatation. It bounds the volume of a once-punctured torus bundle by a multiple of the square of λ(A), not by its logarithm."
+  - title: "Determinants of amphichiral knots of braid index at most three"
+    authors: ["Werner Alois Stanggassinger"]
+    id: "https://arxiv.org/abs/2611.18776"
+    type: paper
+    location: "Theorem 1, arXiv:2611.18776"
+    relationship: background
+    author_endorsement: n/a
+    note: "The determinants of amphichiral knots of braid index at most three, from the trace of the Burau matrix at t = -1. No volumes."
+  - title: "The volume-determinant inequality for Turk's head links"
+    authors: ["Simone Flaccovio"]
+    id: "https://doi.org/10.5281/zenodo.23867651"
+    type: paper
+    location: "Theorem 1.1, version 3 (2026), doi:10.5281/zenodo.23867651"
+    relationship: background
+    author_endorsement: n/a
+    note: "The bound vol(K) < 2π log det(K) for the Turk's head links with at least three strands and at least two repetitions. With three strands these are the links W_n for n ≥ 2, for which it refers to Burton."
+  - title: "Hyperbolic Volume, Continued Fractions and the Gauss Measure"
+    authors: ["Miroslav Koci"]
+    id: "https://doi.org/10.5281/zenodo.25468224"
+    type: paper
+    location: "Research Note 27, Theorem 1, version 24072d0 (2026), doi:10.5281/zenodo.25468224"
+    relationship: background
+    author_endorsement: n/a
+    note: "Sharp lower and upper bounds for the volume of the once-punctured torus bundles whose exponents are all 1 or 2, by the numbers of ones and twos and the number of changes between them. The proof also uses windows, potentials and a check with integers. The theorem does not mention the entropy of the monodromy. The note says that it awaits independent review."
+  - title: "Veering triangulations of once-punctured torus bundles are unique"
+    authors: ["Saul Schleimer", "Henry Segerman"]
+    id: "https://arxiv.org/abs/2610.32771"
+    type: paper
+    location: "Theorem 8.1, arXiv:2610.32771"
+    relationship: background
+    author_endorsement: n/a
+    note: "In §8, Theorem 8.1 gives uniqueness of the transverse veering triangulation up to isotopy, reversal of orientation and reversal of the transverse orientation. No bound of the volume."
+  - title: "Effective detection of F2-by-Z groups by finite groups"
+    authors: ["Jun Ueki"]
+    id: "https://arxiv.org/abs/2612.00365"
+    type: paper
+    location: "Abstract and Section 1, arXiv:2612.00365"
+    relationship: background
+    author_endorsement: n/a
+    note: "Finite groups that distinguish the fundamental groups of two once-punctured torus bundles. No bound of the volume."
+  - title: "A computer-assisted proof of the strict volume-determinant inequality for hyperbolic links with a reduced prime alternating diagram of at most ten twists and at least 140 crossings"
+    authors: ["Tomás Correia"]
+    id: "https://doi.org/10.5281/zenodo.24871989"
+    type: paper
+    location: "Theorem 3 and Corollary 2, version 4.0 (2026), doi:10.5281/zenodo.24871989"
+    relationship: background
+    author_endorsement: n/a
+    note: "The bound vol(K) < 2π log det(K) for hyperbolic links with a reduced prime alternating diagram of at most nine twist regions, and of at most ten if it has at least 140 crossings."
+  - title: "Low dilatation pseudo-Anosovs on punctured surfaces and volume"
+    authors: ["Shixuan Li"]
+    id: "https://arxiv.org/abs/1912.13299"
+    type: paper
+    location: "Main Theorem, arXiv:1912.13299"
+    relationship: background
+    author_endorsement: n/a
+    note: "Pseudo-Anosov maps with small entropy and large volume on surfaces of fixed genus at least 2 with many punctures. The once-punctured torus is not treated."
+  - title: "Non-triviality of the Jones polynomial and the crossing numbers of amphicheiral knots"
+    authors: ["Alexander Stoimenow"]
+    id: "https://arxiv.org/abs/math/0606255"
+    type: paper
+    location: "Proposition 7.2, arXiv:math/0606255"
+    relationship: background
+    author_endorsement: n/a
+    note: "A linear bound for the volume of 3-braid links by a number from the Jones polynomial, with a constant that is not computed."
+  - title: "Non semi-simple TQFT of the sphere with 4 punctures"
+    authors: ["Jules Martel"]
+    id: "https://arxiv.org/abs/2006.07079"
+    type: paper
+    location: "Example 2.5, arXiv:2006.07079"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Example 2.5 cites Proposition 2.7 of Farb and Margalit for the semidirect product description of the mapping class group of the four-punctured sphere. For nonempty words on three strands, axisComplement_homeomorph uses the resulting injectivity on the stabilizer of one puncture as the hypothesis FarbMargalitFourPunctures. The book itself could not be opened."
+  - title: "Numerical analysis on one-dimensional Teichmüller spaces via renormalized volume"
+    authors: ["Hidetoshi Masai", "Ryo Matsuda"]
+    id: "https://arxiv.org/abs/2612.08535"
+    type: paper
+    location: "Section 8, arXiv:2612.08535"
+    relationship: background
+    author_endorsement: n/a
+    note: "Numerical experiments for three 3-braids. They compare a distance from renormalized volume with the volume of the mapping torus."
+  - title: "Alternate Lucas numbers - 2 (sequence A004146)"
+    authors: ["OEIS Foundation"]
+    id: "https://oeis.org/A004146"
+    type: other
+    location: "The On-Line Encyclopedia of Integer Sequences, A004146"
+    relationship: background
+    author_endorsement: n/a
+    note: "The Lucas numbers L_{2n} minus two, which are the determinants of the links W_n."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "EntropyBoundsVolumePuncturedTorusBundles"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "EntropyBoundsVolumePuncturedTorusBundles/Verify.lean"
+  sanity_file: "EntropyBoundsVolumePuncturedTorusBundles/Sanity.lean"
+
+related_formalizations:
+  - title: "Volume-Determinant Inequality for Alternating Hyperbolic Knots with 7 or 8 Twist Regions (>= 17 Crossings)"
+    id: "knot-volume-determinant"
+    relationship: independent
+    note: "A Lean package by the same author on the bound vol(K) < 2π log det(K) for certain alternating knots. No code is shared. The identifier is the name of the package."
+
+status:
+  scope: "All 8 compared theorems are proved under their stated hypotheses. The hypotheses are published theorems that Mathlib lacks: five for the three theorems on bundles, ten for the full statement, and between two and nine of these ten for the other four theorems."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Lean 4 with Mathlib. EntropyBoundsVolumePuncturedTorusBundles/Verify.lean prints the axioms of the library theorems."
+      prompting_notes: "AI systems wrote the statements, the definitions, the tests and the proofs."
+  spend_usd: "not tracked"
+  notes: "The human author built and operated the workflow. AI systems handled mathematical discovery, the written proof and the Lean 4 formalization. An AI system did the Lean 4 formalization. The models used for the discovery are not recorded in this package. The Lean 4 kernel checks the library, and Verify.lean prints the axioms. Challenge.lean holds the statements with placeholders in place of the proofs. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None in the claims of parts (A) to (D). The value 2.10914 of c₀ in the written statement is rounded to five decimal places: c₀ = 2.1091368..., and Lean proves 2.109135 < c₀ < 2.10914. The theorems also state that M_A, M_{-A} and all but finitely many of the links W_n are hyperbolic. The theorem kin_kojima_takasawa_punctured_disc is about 3-braids w for which the complement of the closed braid and its axis is hyperbolic, and about the stretch factor of the matrix of w. By classical theorems these braids are the pseudo-Anosov classes of the disc with three punctures, and the logarithm of the stretch factor is the entropy. Lean does not define or prove this translation."
+
+review:
+  status: unchecked
+  reviewers: []
+
+alignment:
+  namespace: "StableKnotVolume"
+  theorems:
+    - name: "punctured_torus_bundle_volume_le"
+      informal: "Assume Mostow-Prasad rigidity, Milnor's volume formula, Guéritaud's two theorems and Futer's volume bounds. Let `A ∈ SL(2, ℤ)` with `|trace A| ≥ 3`. Then `M_A` and `M_{-A}` are hyperbolic, `λ(A) > 1` and `vol M_A ≤ c₀ log λ(A)`. Equality holds if and only if `A` is conjugate in `GL(2, ℤ)` to `(L R)^k` or `-(L R)^k` for some `k ≥ 1`. It also holds if and only if `M_A` or `M_{-A}` is homeomorphic to the mapping torus of `(L R)^k` for some `k ≥ 1`, and the same is true with homeomorphisms that map each fibre to the fibre over the same point of the circle."
+    - name: "kin_kojima_takasawa_punctured_torus"
+      informal: "Under the same five hypotheses, the quotients `log λ(A) / vol M_A` over all `A ∈ SL(2, ℤ)` with `|trace A| ≥ 3` have a least value. It is attained at `A = L R` and equals `1 / c₀`."
+    - name: "entropy_volume_and_three_braid_determinant"
+      informal: "Assume these five theorems and five more: Theorems 5.2, 5.5 and 5.6 of Futer, Kalfagianni and Purcell, Thurston's theorem that Dehn filling decreases the volume, and the injectivity in Proposition 2.7 of Farb and Margalit. Then the statement of `punctured_torus_bundle_volume_le` holds, and `1.01494 < v_tet < 1.01495`, `2.109135 < c₀ < 2.10914`, `4.2182 < 2 c₀ < 4.2183` and `2 c₀ < 2 π`. (B) Every hyperbolic closed 3-braid `K` has `vol K < 4 c₀ arsinh (√(det K) / 2)`, and `vol K < 4 c₀ arcosh (√(det K) / 2) < 2 c₀ log (det K)` if the braid is conjugate to `D^m s₁^{p₁} s₂^{-q₁} ⋯ s₁^{p_k} s₂^{-q_k}` with `m` odd, `k ≥ 1` and all `pᵢ, qᵢ ≥ 1`. (C) The first bound fails for every constant `c < c₀` in place of `c₀`. The closure `Wₙ` of `(s₁ s₂⁻¹)ⁿ` is hyperbolic for all large `n`, and `vol Wₙ / log (det Wₙ)` tends to `2 c₀` along the `n` for which `Wₙ` is hyperbolic. (D) There are hyperbolic closed 5-braids of determinant `0` whose volumes tend to infinity, so no function of the determinant bounds the volume of all hyperbolic closed 5-braids."
+    - name: "punctured_torus_bundle_volume_gap"
+      informal: "Under the five hypotheses of `punctured_torus_bundle_volume_le`, let `A ∈ SL(2, ℤ)` with `|trace A| ≥ 3` be conjugate in `GL(2, ℤ)` to neither `(L R)^k` nor `-(L R)^k` for any `k ≥ 1`. Then `vol M_A ≤ c₀ log λ(A) - 1/100`."
+    - name: "kin_kojima_takasawa_punctured_disc"
+      informal: "Assume the five hypotheses of `punctured_torus_bundle_volume_le`, Theorem 5.2 of Futer, Kalfagianni and Purcell, and the injectivity in Proposition 2.7 of Farb and Margalit. Among the 3-braids `w` for which the complement of the closed braid and its axis is hyperbolic, the quotient of `log λ` by the volume of this complement has a least value, where `λ` is the stretch factor of the matrix of `w`. It is attained at `s₁ s₂⁻¹` and equals `1 / (2 c₀)`. This complement is the mapping torus of `w` as a mapping class of the disc with three punctures. By classical theorems that are not proved here, the class is pseudo-Anosov exactly when the mapping torus is hyperbolic, and then `log λ` is its entropy."
+    - name: "three_braid_volume_lt_two_pi_log_det"
+      informal: "Assume all ten published theorems except Theorem 5.6 of Futer, Kalfagianni and Purcell. Then every hyperbolic closed 3-braid `K` with `det K ≥ 3` has `vol K < 2 π log (det K)`. The closure of `(s₁ s₂⁻¹)²` is such a link, with determinant `5`."
+    - name: "power_braid_volume_gt"
+      informal: "Assume Mostow-Prasad rigidity and Theorem 5.6 of Futer, Kalfagianni and Purcell. Let `a, b ≥ 1` and `n ≥ 2`. Then the closure of every word that spells a conjugate of `(s₁^a s₂^{-b})ⁿ` is hyperbolic with volume greater than `4 n v_tet - 276.6`."
+    - name: "five_braid_volume_gt"
+      informal: "Under the same two hypotheses, for `N ≥ 2` let `K_N` be the closure of the 5-braid `((s₂ s₃ s₂)⁴ s₁⁻¹ s₄⁻¹)ᴺ` and `J_N` the closure of the 3-braid `(s₁⁸ s₂⁻¹)ᴺ`. Both links are hyperbolic, the complement of `K_N` is a double cover of the complement of `J_N`, `det K_N = 0`, and `vol K_N = 2 vol J_N > 8 N v_tet - 553.2`."

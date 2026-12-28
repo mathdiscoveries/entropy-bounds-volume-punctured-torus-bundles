@@ -1,0 +1,537 @@
+{
+  "schema_version": 2,
+  "discipline": "pure-math",
+  "sources_sha256": "1069f81643001957190cec3520175645b4134a4feab1fe7b35470c5614759436",
+  "scope": {
+    "axiom_reports": 548,
+    "specification_definitions": 70,
+    "compared_theorems": 8,
+    "supporting": 540,
+    "note": "Verify.lean names eight compared theorems and 540 supporting results, including 88 Sanity results. The comparator checked 70 definition entries including generated auxiliaries for 58 packet definitions. The 409 entries in the trusted definition surface are a separate inventory. Helpers such as the private long_syllable have no standalone axiom query."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim_id": "C1",
+      "is_main": true,
+      "informal_statement": "Let v_tet = 1.01494... be the volume of the regular ideal tetrahedron, let\ng = (1+sqrt 5)/2, and put c0 = v_tet/log g = 2.10914 (rounded to five decimal places). [Theorem context: Assume these five theorems and five more: Theorems 5.2, 5.5 and 5.6 of Futer, Kalfagianni and Purcell, Thurston's theorem that Dehn filling decreases the volume, and the injectivity in Proposition 2.7 of Farb and Margalit. Then the statement of `punctured_torus_bundle_volume_le` holds, and `1.01494 < v_tet < 1.01495`, `2.109135 < c₀ < 2.10914`, `4.2182 < 2 c₀ < 4.2183` and `2 c₀ < 2 π`. (B) Every hyperbolic closed 3-braid `K` has `vol K < 4 c₀ arsinh (√(det K) / 2)`, and `vol K < 4 c₀ arcosh (√(det K) / 2) < 2 c₀ log (det K)` if the braid is conjugate to `D^m s₁^{p₁} s₂^{-q₁} ⋯ s₁^{p_k} s₂^{-q_k}` with `m` odd, `k ≥ 1` and all `pᵢ, qᵢ ≥ 1`. (C) The first bound fails for every constant `c < c₀` in place of `c₀`. The closure `Wₙ` of `(s₁ s₂⁻¹)ⁿ` is hyperbolic for all large `n`, and `vol Wₙ / log (det Wₙ)` tends to `2 c₀` along the `n` for which `Wₙ` is hyperbolic. (D) There are hyperbolic closed 5-braids of determinant `0` whose volumes tend to infinity, so no function of the determinant bounds the volume of all hyperbolic closed 5-braids.]",
+      "lean_theorem": "StableKnotVolume.entropy_volume_and_three_braid_determinant",
+      "lean_statement_sha256": "b801be32d692b0e21e41e5e9394ccb7fe476d96c0a760a232b8c8ca2b4464796",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The first conjunct uses the specified integral for vTet and divides it by the log of the golden ratio. The open intervals (1.01494, 1.01495) and (2.109135, 2.10914) certify the prefix and five-place rounding respectively. The supporting theorem `constants` proves the numerical bounds independently of the published inputs. Lean proves the compared theorem only under the published premises MostowPrasadRigidity (mostowPrasad), MilnorIdealVolume (milnor), GueritaudTriangulation (gueritaudTriangulation), GueritaudHyperbolicity (gueritaudHyperbolicity), FuterVolumeBounds (futer), FKPBraidAndAxis (fkpBraidAndAxis), FKPClosedThreeBraid (fkpClosedThreeBraid), FKPThreeBraidVolume (fkpThreeBraidVolume), ThurstonVolumeDecrease (thurston), FarbMargalitFourPunctures (farbMargalit)."
+    },
+    {
+      "id": "C2",
+      "claim_id": "C2",
+      "is_main": true,
+      "informal_statement": "Let A in SL(2,Z) have |trace A| >= 3, [...] and let M_A be the mapping\ntorus of the once-punctured torus with monodromy A. Then vol(M_A) <= c0 * log lambda(A). [Theorem context: Assume Mostow-Prasad rigidity, Milnor's volume formula, Guéritaud's two theorems and Futer's volume bounds. Let `A ∈ SL(2, ℤ)` with `|trace A| ≥ 3`. Then `M_A` and `M_{-A}` are hyperbolic, `λ(A) > 1` and `vol M_A ≤ c₀ log λ(A)`. Equality holds if and only if `A` is conjugate in `GL(2, ℤ)` to `(L R)^k` or `-(L R)^k` for some `k ≥ 1`. It also holds if and only if `M_A` or `M_{-A}` is homeomorphic to the mapping torus of `(L R)^k` for some `k ≥ 1`, and the same is true with homeomorphisms that map each fibre to the fibre over the same point of the circle.]",
+      "lean_theorem": "StableKnotVolume.punctured_torus_bundle_volume_le",
+      "lean_statement_sha256": "3e21713a82f2732543b813e9b687a04bc7d34a11a07d78f2ca333f57382f108a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The quotient glues (x,1) to (Ax,0) on the torus minus the origin. For every integral determinant-one A of absolute trace at least three, stretch_spec identifies the larger eigenvalue magnitude, including for negative trace. The theorem gives stretch above one, hyperbolicity for both signs and the stated non-strict bound. Lean proves the compared theorem only under the published premises MostowPrasadRigidity (mostowPrasad), MilnorIdealVolume (milnor), GueritaudTriangulation (gueritaudTriangulation), GueritaudHyperbolicity (gueritaudHyperbolicity), FuterVolumeBounds (futer).",
+      "nonvacuous_witness": "StableKnotVolume.Sanity.punctured_torus_bundle_volume_le_witness"
+    },
+    {
+      "id": "C3",
+      "claim_id": "C3",
+      "is_main": true,
+      "informal_statement": "Equality holds if and only if A is conjugate in GL(2,Z) to plus or\nminus a positive power of LR, where L = [[1,0],[1,1]] and R = [[1,1],[0,1]]. [Theorem context: Assume Mostow-Prasad rigidity, Milnor's volume formula, Guéritaud's two theorems and Futer's volume bounds. Let `A ∈ SL(2, ℤ)` with `|trace A| ≥ 3`. Then `M_A` and `M_{-A}` are hyperbolic, `λ(A) > 1` and `vol M_A ≤ c₀ log λ(A)`. Equality holds if and only if `A` is conjugate in `GL(2, ℤ)` to `(L R)^k` or `-(L R)^k` for some `k ≥ 1`. It also holds if and only if `M_A` or `M_{-A}` is homeomorphic to the mapping torus of `(L R)^k` for some `k ≥ 1`, and the same is true with homeomorphisms that map each fibre to the fibre over the same point of the circle.]",
+      "lean_theorem": "StableKnotVolume.punctured_torus_bundle_volume_le",
+      "lean_statement_sha256": "3e21713a82f2732543b813e9b687a04bc7d34a11a07d78f2ca333f57382f108a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "In the same trace range the first equivalence quantifies over GL₂(ℤ), allowing either determinant sign. Its natural exponent is at least one and the optional minus sign applies to the whole power of matL * matR. Lean proves the compared theorem only under the published premises MostowPrasadRigidity (mostowPrasad), MilnorIdealVolume (milnor), GueritaudTriangulation (gueritaudTriangulation), GueritaudHyperbolicity (gueritaudHyperbolicity), FuterVolumeBounds (futer).",
+      "nonvacuous_witness": "StableKnotVolume.Sanity.punctured_torus_bundle_volume_le_witness"
+    },
+    {
+      "id": "C4",
+      "claim_id": "C4",
+      "is_main": true,
+      "informal_statement": "That is, equality holds exactly when M_A or its\ncompanion with monodromy -A is a cyclic cover of the figure-eight knot complement fibred over the\ncircle. [Theorem context: Assume Mostow-Prasad rigidity, Milnor's volume formula, Guéritaud's two theorems and Futer's volume bounds. Let `A ∈ SL(2, ℤ)` with `|trace A| ≥ 3`. Then `M_A` and `M_{-A}` are hyperbolic, `λ(A) > 1` and `vol M_A ≤ c₀ log λ(A)`. Equality holds if and only if `A` is conjugate in `GL(2, ℤ)` to `(L R)^k` or `-(L R)^k` for some `k ≥ 1`. It also holds if and only if `M_A` or `M_{-A}` is homeomorphic to the mapping torus of `(L R)^k` for some `k ≥ 1`, and the same is true with homeomorphisms that map each fibre to the fibre over the same point of the circle.]",
+      "lean_theorem": "StableKnotVolume.punctured_torus_bundle_volume_le",
+      "lean_statement_sha256": "3e21713a82f2732543b813e9b687a04bc7d34a11a07d78f2ca333f57382f108a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The next two equivalences allow either A or −A and any positive power of LR. The target defines the fibred cyclic cover as that power bundle. One equivalence preserves the entire fibre over each t, and the other also works for arbitrary homeomorphisms. This uses the stated LR description of the figure-eight complement. Lean proves the compared theorem only under the published premises MostowPrasadRigidity (mostowPrasad), MilnorIdealVolume (milnor), GueritaudTriangulation (gueritaudTriangulation), GueritaudHyperbolicity (gueritaudHyperbolicity), FuterVolumeBounds (futer).",
+      "nonvacuous_witness": "StableKnotVolume.Sanity.punctured_torus_bundle_volume_le_witness"
+    },
+    {
+      "id": "C5",
+      "claim_id": "C5",
+      "is_main": true,
+      "informal_statement": "Let K be a hyperbolic link in S^3 that is the closure of a\n3-braid, alternating or not. Then vol(K) < 4 c0 * arcsinh( sqrt(det K) / 2 ). [Theorem context: Assume these five theorems and five more: Theorems 5.2, 5.5 and 5.6 of Futer, Kalfagianni and Purcell, Thurston's theorem that Dehn filling decreases the volume, and the injectivity in Proposition 2.7 of Farb and Margalit. Then the statement of `punctured_torus_bundle_volume_le` holds, and `1.01494 < v_tet < 1.01495`, `2.109135 < c₀ < 2.10914`, `4.2182 < 2 c₀ < 4.2183` and `2 c₀ < 2 π`. (B) Every hyperbolic closed 3-braid `K` has `vol K < 4 c₀ arsinh (√(det K) / 2)`, and `vol K < 4 c₀ arcosh (√(det K) / 2) < 2 c₀ log (det K)` if the braid is conjugate to `D^m s₁^{p₁} s₂^{-q₁} ⋯ s₁^{p_k} s₂^{-q_k}` with `m` odd, `k ≥ 1` and all `pᵢ, qᵢ ≥ 1`. (C) The first bound fails for every constant `c < c₀` in place of `c₀`. The closure `Wₙ` of `(s₁ s₂⁻¹)ⁿ` is hyperbolic for all large `n`, and `vol Wₙ / log (det Wₙ)` tends to `2 c₀` along the `n` for which `Wₙ` is hyperbolic. (D) There are hyperbolic closed 5-braids of determinant `0` whose volumes tend to infinity, so no function of the determinant bounds the volume of all hyperbolic closed 5-braids.]",
+      "lean_theorem": "StableKnotVolume.entropy_volume_and_three_braid_determinant",
+      "lean_statement_sha256": "b801be32d692b0e21e41e5e9394ccb7fe476d96c0a760a232b8c8ca2b4464796",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Part (B) ranges over all signed three-strand words with hyperbolic closure complement. It imposes no alternation or determinant threshold. The right side uses the square root of the natural absolute Alexander cofactor at −1, divided by two, with strict comparison. Lean proves the compared theorem only under the published premises MostowPrasadRigidity (mostowPrasad), MilnorIdealVolume (milnor), GueritaudTriangulation (gueritaudTriangulation), GueritaudHyperbolicity (gueritaudHyperbolicity), FuterVolumeBounds (futer), FKPBraidAndAxis (fkpBraidAndAxis), FKPClosedThreeBraid (fkpClosedThreeBraid), FKPThreeBraidVolume (fkpThreeBraidVolume), ThurstonVolumeDecrease (thurston), FarbMargalitFourPunctures (farbMargalit)."
+    },
+    {
+      "id": "C6",
+      "claim_id": "C6",
+      "is_main": true,
+      "informal_statement": "If the braid is conjugate to\nD^m * s1^{a_1} s2^{-a_2} ... s1^{a_{2k-1}} s2^{-a_{2k}} with D = (s1 s2)^3, all a_i >= 1 and m odd,\nthen the stronger bound vol(K) < 4 c0 * arccosh( sqrt(det K) / 2 ) < 2 c0 * log det(K) holds. [Theorem context: Assume these five theorems and five more: Theorems 5.2, 5.5 and 5.6 of Futer, Kalfagianni and Purcell, Thurston's theorem that Dehn filling decreases the volume, and the injectivity in Proposition 2.7 of Farb and Margalit. Then the statement of `punctured_torus_bundle_volume_le` holds, and `1.01494 < v_tet < 1.01495`, `2.109135 < c₀ < 2.10914`, `4.2182 < 2 c₀ < 4.2183` and `2 c₀ < 2 π`. (B) Every hyperbolic closed 3-braid `K` has `vol K < 4 c₀ arsinh (√(det K) / 2)`, and `vol K < 4 c₀ arcosh (√(det K) / 2) < 2 c₀ log (det K)` if the braid is conjugate to `D^m s₁^{p₁} s₂^{-q₁} ⋯ s₁^{p_k} s₂^{-q_k}` with `m` odd, `k ≥ 1` and all `pᵢ, qᵢ ≥ 1`. (C) The first bound fails for every constant `c < c₀` in place of `c₀`. The closure `Wₙ` of `(s₁ s₂⁻¹)ⁿ` is hyperbolic for all large `n`, and `vol Wₙ / log (det Wₙ)` tends to `2 c₀` along the `n` for which `Wₙ` is hyperbolic. (D) There are hyperbolic closed 5-braids of determinant `0` whose volumes tend to infinity, so no function of the determinant bounds the volume of all hyperbolic closed 5-braids.]",
+      "lean_theorem": "StableKnotVolume.entropy_volume_and_three_braid_determinant",
+      "lean_statement_sha256": "b801be32d692b0e21e41e5e9394ccb7fe476d96c0a760a232b8c8ca2b4464796",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Within the same hyperbolicity implication, every odd integer twist, positive block count and pair of positive exponent lists is covered by group conjugacy. The two inequalities are strict. The signed trace gives determinant at least five here. Sanity.odd_twist_witness supplies an instance under FKPClosedThreeBraid. Lean proves the compared theorem only under the published premises MostowPrasadRigidity (mostowPrasad), MilnorIdealVolume (milnor), GueritaudTriangulation (gueritaudTriangulation), GueritaudHyperbolicity (gueritaudHyperbolicity), FuterVolumeBounds (futer), FKPBraidAndAxis (fkpBraidAndAxis), FKPClosedThreeBraid (fkpClosedThreeBraid), FKPThreeBraidVolume (fkpThreeBraidVolume), ThurstonVolumeDecrease (thurston), FarbMargalitFourPunctures (farbMargalit)."
+    },
+    {
+      "id": "C7",
+      "claim_id": "C7",
+      "is_main": true,
+      "informal_statement": "The constant is best possible in (B). [Theorem context: Assume these five theorems and five more: Theorems 5.2, 5.5 and 5.6 of Futer, Kalfagianni and Purcell, Thurston's theorem that Dehn filling decreases the volume, and the injectivity in Proposition 2.7 of Farb and Margalit. Then the statement of `punctured_torus_bundle_volume_le` holds, and `1.01494 < v_tet < 1.01495`, `2.109135 < c₀ < 2.10914`, `4.2182 < 2 c₀ < 4.2183` and `2 c₀ < 2 π`. (B) Every hyperbolic closed 3-braid `K` has `vol K < 4 c₀ arsinh (√(det K) / 2)`, and `vol K < 4 c₀ arcosh (√(det K) / 2) < 2 c₀ log (det K)` if the braid is conjugate to `D^m s₁^{p₁} s₂^{-q₁} ⋯ s₁^{p_k} s₂^{-q_k}` with `m` odd, `k ≥ 1` and all `pᵢ, qᵢ ≥ 1`. (C) The first bound fails for every constant `c < c₀` in place of `c₀`. The closure `Wₙ` of `(s₁ s₂⁻¹)ⁿ` is hyperbolic for all large `n`, and `vol Wₙ / log (det Wₙ)` tends to `2 c₀` along the `n` for which `Wₙ` is hyperbolic. (D) There are hyperbolic closed 5-braids of determinant `0` whose volumes tend to infinity, so no function of the determinant bounds the volume of all hyperbolic closed 5-braids.]",
+      "lean_theorem": "StableKnotVolume.entropy_volume_and_three_braid_determinant",
+      "lean_statement_sha256": "b801be32d692b0e21e41e5e9394ccb7fe476d96c0a760a232b8c8ca2b4464796",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Part (C) compares c₀ with every real c satisfying the first strict bound of (B) for all hyperbolic three-strand closures. Part (B) supplies admissibility of c₀ and c0_le_of_bound excludes every smaller c. Lean proves the compared theorem only under the published premises MostowPrasadRigidity (mostowPrasad), MilnorIdealVolume (milnor), GueritaudTriangulation (gueritaudTriangulation), GueritaudHyperbolicity (gueritaudHyperbolicity), FuterVolumeBounds (futer), FKPBraidAndAxis (fkpBraidAndAxis), FKPClosedThreeBraid (fkpClosedThreeBraid), FKPThreeBraidVolume (fkpThreeBraidVolume), ThurstonVolumeDecrease (thurston), FarbMargalitFourPunctures (farbMargalit)."
+    },
+    {
+      "id": "C8",
+      "claim_id": "C8",
+      "is_main": true,
+      "informal_statement": "For the closures W_n of (s1 s2^{-1})^n with W_n hyperbolic,\nvol(W_n)/log det(W_n) tends to 2 c0 = 4.2182..., which is less than 2 pi. [Theorem context: Assume these five theorems and five more: Theorems 5.2, 5.5 and 5.6 of Futer, Kalfagianni and Purcell, Thurston's theorem that Dehn filling decreases the volume, and the injectivity in Proposition 2.7 of Farb and Margalit. Then the statement of `punctured_torus_bundle_volume_le` holds, and `1.01494 < v_tet < 1.01495`, `2.109135 < c₀ < 2.10914`, `4.2182 < 2 c₀ < 4.2183` and `2 c₀ < 2 π`. (B) Every hyperbolic closed 3-braid `K` has `vol K < 4 c₀ arsinh (√(det K) / 2)`, and `vol K < 4 c₀ arcosh (√(det K) / 2) < 2 c₀ log (det K)` if the braid is conjugate to `D^m s₁^{p₁} s₂^{-q₁} ⋯ s₁^{p_k} s₂^{-q_k}` with `m` odd, `k ≥ 1` and all `pᵢ, qᵢ ≥ 1`. (C) The first bound fails for every constant `c < c₀` in place of `c₀`. The closure `Wₙ` of `(s₁ s₂⁻¹)ⁿ` is hyperbolic for all large `n`, and `vol Wₙ / log (det Wₙ)` tends to `2 c₀` along the `n` for which `Wₙ` is hyperbolic. (D) There are hyperbolic closed 5-braids of determinant `0` whose volumes tend to infinity, so no function of the determinant bounds the volume of all hyperbolic closed 5-braids.]",
+      "lean_theorem": "StableKnotVolume.entropy_volume_and_three_braid_determinant",
+      "lean_statement_sha256": "b801be32d692b0e21e41e5e9394ccb7fe476d96c0a760a232b8c8ca2b4464796",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The words weave n are the stated powers. Eventual hyperbolicity makes the restriction of atTop to hyperbolic indices nonempty arbitrarily far out. The ratio tends to 2 c₀ there, with 4.2182 < 2 c₀ < 4.2183 and 2 c₀ < 2π from the numerical conjunct. Lean proves the compared theorem only under the published premises MostowPrasadRigidity (mostowPrasad), MilnorIdealVolume (milnor), GueritaudTriangulation (gueritaudTriangulation), GueritaudHyperbolicity (gueritaudHyperbolicity), FuterVolumeBounds (futer), FKPBraidAndAxis (fkpBraidAndAxis), FKPClosedThreeBraid (fkpClosedThreeBraid), FKPThreeBraidVolume (fkpThreeBraidVolume), ThurstonVolumeDecrease (thurston), FarbMargalitFourPunctures (farbMargalit)."
+    },
+    {
+      "id": "C9",
+      "claim_id": "C9",
+      "is_main": true,
+      "informal_statement": "No such bound holds for 5-braids. There are hyperbolic closed\n5-braids K_N with det(K_N) = 0 for every N and vol(K_N) tending to infinity. [Theorem context: Assume these five theorems and five more: Theorems 5.2, 5.5 and 5.6 of Futer, Kalfagianni and Purcell, Thurston's theorem that Dehn filling decreases the volume, and the injectivity in Proposition 2.7 of Farb and Margalit. Then the statement of `punctured_torus_bundle_volume_le` holds, and `1.01494 < v_tet < 1.01495`, `2.109135 < c₀ < 2.10914`, `4.2182 < 2 c₀ < 4.2183` and `2 c₀ < 2 π`. (B) Every hyperbolic closed 3-braid `K` has `vol K < 4 c₀ arsinh (√(det K) / 2)`, and `vol K < 4 c₀ arcosh (√(det K) / 2) < 2 c₀ log (det K)` if the braid is conjugate to `D^m s₁^{p₁} s₂^{-q₁} ⋯ s₁^{p_k} s₂^{-q_k}` with `m` odd, `k ≥ 1` and all `pᵢ, qᵢ ≥ 1`. (C) The first bound fails for every constant `c < c₀` in place of `c₀`. The closure `Wₙ` of `(s₁ s₂⁻¹)ⁿ` is hyperbolic for all large `n`, and `vol Wₙ / log (det Wₙ)` tends to `2 c₀` along the `n` for which `Wₙ` is hyperbolic. (D) There are hyperbolic closed 5-braids of determinant `0` whose volumes tend to infinity, so no function of the determinant bounds the volume of all hyperbolic closed 5-braids.]",
+      "lean_theorem": "StableKnotVolume.entropy_volume_and_three_braid_determinant",
+      "lean_statement_sha256": "b801be32d692b0e21e41e5e9394ccb7fe476d96c0a760a232b8c8ca2b4464796",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "One sequence of five-strand words has hyperbolic closures and determinant zero at every natural index, and its volume tends to positive infinity. Evaluation at zero rules out every proposed real-valued bound on natural determinants. The existential statement leaves the family free. Lean proves the compared theorem only under the published premises MostowPrasadRigidity (mostowPrasad), MilnorIdealVolume (milnor), GueritaudTriangulation (gueritaudTriangulation), GueritaudHyperbolicity (gueritaudHyperbolicity), FuterVolumeBounds (futer), FKPBraidAndAxis (fkpBraidAndAxis), FKPClosedThreeBraid (fkpClosedThreeBraid), FKPThreeBraidVolume (fkpThreeBraidVolume), ThurstonVolumeDecrease (thurston), FarbMargalitFourPunctures (farbMargalit)."
+    },
+    {
+      "id": "C10",
+      "claim_id": "C10",
+      "is_main": false,
+      "informal_statement": "If A in SL(2,Z) with |trace A| >= 3 is not conjugate in GL(2,Z) to plus or minus a\npositive power of LR, then vol(M_A) <= c0 * log lambda(A) - 1/100.",
+      "lean_theorem": "StableKnotVolume.punctured_torus_bundle_volume_gap",
+      "lean_statement_sha256": "e220c05f987e1a4f0ce8603f893a8ddd4901358019bc7f233c4f38c63a3e4e21",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The exclusion is exactly the negation of GL₂(ℤ) conjugacy to either sign of a positive power. The same absolute trace cutoff applies. Two distinct window starts in a period containing a run longer than one give the stated real saving of 1/100 via wordMat_volume and exists_volume. Lean proves the compared theorem only under the published premises MostowPrasadRigidity (mostowPrasad), MilnorIdealVolume (milnor), GueritaudTriangulation (gueritaudTriangulation), GueritaudHyperbolicity (gueritaudHyperbolicity), FuterVolumeBounds (futer).",
+      "nonvacuous_witness": "StableKnotVolume.Sanity.punctured_torus_bundle_volume_gap_witness"
+    },
+    {
+      "id": "C11",
+      "claim_id": "C11",
+      "is_main": false,
+      "informal_statement": "For a word w in s1, s2 and their inverses let psi(w) be the\nproduct of the matrices R for s1 and L^{-1} for s2, and of their inverses for the inverse letters. Let\nM_w be the complement in S^3 of the closure of w and its axis. Over all words w for which M_w is\nhyperbolic, the quotient log lambda(psi(w)) / vol(M_w) has a least value. It is attained at\nw = s1 s2^{-1} and equals 1/(2 c0).",
+      "lean_theorem": "StableKnotVolume.kin_kojima_takasawa_punctured_disc",
+      "lean_statement_sha256": "1fe8a3acf11cb7a13d6e4fedd6d7c49d72c67dd870dafcdb4824089402c86544",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "braidMatrix multiplies R and L⁻¹ with the prescribed inverse letters. IsLeast ranges over words whose complement also removes the axis. The proof explicitly supplies weave 1 and hyp1 for membership and proves its quotient equals 1/(2 c₀). This is the word and matrix formulation. Lean proves the compared theorem only under the published premises MostowPrasadRigidity (mostowPrasad), MilnorIdealVolume (milnor), GueritaudTriangulation (gueritaudTriangulation), GueritaudHyperbolicity (gueritaudHyperbolicity), FuterVolumeBounds (futer), FKPBraidAndAxis (fkpBraidAndAxis), FarbMargalitFourPunctures (farbMargalit)."
+    },
+    {
+      "id": "C12",
+      "claim_id": "C12",
+      "is_main": false,
+      "informal_statement": "Every hyperbolic closed 3-braid K with det K >= 3, alternating or not,\nsatisfies vol(K) < 2 pi * log det(K).",
+      "lean_theorem": "StableKnotVolume.three_braid_volume_lt_two_pi_log_det",
+      "lean_statement_sha256": "f626aa6d3695e80b2824d792ea1a97dc4d501b2f00574f36e212638fda7ea183",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The second conjunct is strict for every hyperbolic three-strand closure with determinant at least three, including three. The first gives weave 2 with determinant five and hyperbolic closure. No restriction on alternation appears. Lean proves the compared theorem only under the published premises MostowPrasadRigidity (mostowPrasad), MilnorIdealVolume (milnor), GueritaudTriangulation (gueritaudTriangulation), GueritaudHyperbolicity (gueritaudHyperbolicity), FuterVolumeBounds (futer), FKPBraidAndAxis (fkpBraidAndAxis), FKPClosedThreeBraid (fkpClosedThreeBraid), ThurstonVolumeDecrease (thurston), FarbMargalitFourPunctures (farbMargalit)."
+    },
+    {
+      "id": "C13",
+      "claim_id": "C13",
+      "is_main": false,
+      "informal_statement": "Let a, b >= 1 and n >= 2. The closure of (s1^a s2^{-b})^n is hyperbolic, and its volume\nis greater than 4 n v_tet - 276.6.",
+      "lean_theorem": "StableKnotVolume.power_braid_volume_gt",
+      "lean_statement_sha256": "4cfc4ac84191bdff525f7d8e6cdbc05691fe2b96b68dc6246dd66f92a86ab15b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "All three endpoint values are included. The theorem covers every word spelling a conjugate of the whole powered block, and proves both hyperbolicity and the strict real lower bound with subtraction of 276.6. Lean proves the compared theorem only under the published premises MostowPrasadRigidity (mostowPrasad), FKPThreeBraidVolume (fkpThreeBraidVolume).",
+      "nonvacuous_witness": "StableKnotVolume.Sanity.power_braid_volume_gt_witness"
+    },
+    {
+      "id": "C14",
+      "claim_id": "C14",
+      "is_main": false,
+      "informal_statement": "For N >= 2 let K_N be the closure of ((s2 s3 s2)^4 s1^{-1} s4^{-1})^N in B_5\nand J_N the closure of (s1^8 s2^{-1})^N in B_3. The complement of K_N is a double cover of the complement\nof J_N. The link K_N is hyperbolic, det K_N = 0, and vol(K_N) = 2 vol(J_N) > 8 N v_tet - 553.2.",
+      "lean_theorem": "StableKnotVolume.five_braid_volume_gt",
+      "lean_statement_sha256": "29841776f794490de14d0f1016b753f442fd2b72ffbdaf8ecf95e12d13764dda",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The two replicated blocks agree letter for letter after shifting to zero-based indices. For every N ≥ 2 Lean gives both hyperbolic complements, a covering from the five-strand complement onto the three-strand complement with two points per fibre, zero determinant upstairs, exact doubling and the strict lower bound with 553.2. Lean proves the compared theorem only under the published premises MostowPrasadRigidity (mostowPrasad), FKPThreeBraidVolume (fkpThreeBraidVolume).",
+      "nonvacuous_witness": "StableKnotVolume.Sanity.five_braid_volume_gt_witness"
+    },
+    {
+      "id": "KKT-torus",
+      "claim_id": "KKT-torus",
+      "is_main": false,
+      "informal_statement": "`kin_kojima_takasawa_punctured_torus` states that the quotients `log lambda(A) / vol(M_A)` over all `A`\nwith `|trace A| >= 3` have a least value, that it is attained at `LR`, and that it equals `1/c0`.",
+      "lean_theorem": "StableKnotVolume.kin_kojima_takasawa_punctured_torus",
+      "lean_statement_sha256": "b0c01aa22dc3b46023cea0da01532bea41de679a77de1f3c786357ef6f07d32b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The named source states the matrix minimum. IsLeast gives membership and the lower bound over the full absolute trace domain. The proof uses LR itself, of trace three, and gives its exact quotient 1/c₀. The dynamical interpretation uses the classical identification in the target. Lean proves the compared theorem only under the published premises MostowPrasadRigidity (mostowPrasad), MilnorIdealVolume (milnor), GueritaudTriangulation (gueritaudTriangulation), GueritaudHyperbolicity (gueritaudHyperbolicity), FuterVolumeBounds (futer)."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "StableKnotVolume.BraidGroup",
+      "kind": "nat_truncating_sub",
+      "justification": "The Artin presentation uses Fin (n − 1). Its empty generator set at zero or one strand is harmless, and the relevant arities give two and four generators."
+    },
+    {
+      "declaration": "StableKnotVolume.BraidWord",
+      "kind": "nat_truncating_sub",
+      "justification": "The truncated arity gives an empty alphabet below two strands. At three and five it permits every signed generator, including unrestricted lists."
+    },
+    {
+      "declaration": "StableKnotVolume.Compl",
+      "kind": "shadows_library_name",
+      "justification": "StableKnotVolume.Compl explicitly takes the subspace of S3 outside the supplied set. The closure and axis union are passed as sets."
+    },
+    {
+      "declaration": "StableKnotVolume.FKPClosedThreeBraid",
+      "kind": "nat_truncating_sub",
+      "justification": "The word type has two generator indices since 3 − 1 = 2. The exceptional exponents range over ℤ, including negative values."
+    },
+    {
+      "declaration": "StableKnotVolume.FKPThreeBraidVolume",
+      "kind": "nat_truncating_sub",
+      "justification": "Only the three-strand arity uses natural subtraction. The lower bound subtracts 276.6 in ℝ and can be negative."
+    },
+    {
+      "declaration": "StableKnotVolume.GueritaudTriangulation",
+      "kind": "junk_value_api",
+      "justification": "MilnorIdealVolume applied to the positive triples gives a finite ofReal measure. In exists_volume_eq_energy, lob_sum_nonneg justifies recovering the real sum with toReal. An infinite-support finsum default of zero could not equal 2π."
+    },
+    {
+      "declaration": "StableKnotVolume.IsGeneric",
+      "kind": "nat_truncating_sub",
+      "justification": "The generator arity is 3 − 1 = 2. The twist is integral and the block count and exponents are explicitly at least one."
+    },
+    {
+      "declaration": "StableKnotVolume.MostowPrasadRigidity",
+      "kind": "division_operator",
+      "justification": "Conjugation uses the group inverse of an actual permutation of H3. Every such permutation is invertible."
+    },
+    {
+      "declaration": "StableKnotVolume.alexanderMatrix",
+      "kind": "nat_truncating_sub",
+      "justification": "The generator index leaves room for its successor. Level count is length plus one, and crossing and closure differences are in ℤ[X]."
+    },
+    {
+      "declaration": "StableKnotVolume.alexanderPoly",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural subtraction comes from the word alphabet. The minor excludes (0,0) by a predicate on indices, with no subtraction of a matrix dimension."
+    },
+    {
+      "declaration": "StableKnotVolume.altBraid",
+      "kind": "division_operator",
+      "justification": "The negative block is the group inverse of a power of s2, defined for all exponents."
+    },
+    {
+      "declaration": "StableKnotVolume.altBraid",
+      "kind": "nat_truncating_sub",
+      "justification": "Both generators belong to the three-strand presentation with arity two. Negative powers are realized by inversion."
+    },
+    {
+      "declaration": "StableKnotVolume.braidMatrix",
+      "kind": "division_operator",
+      "justification": "The inverse letters and the image of the second generator use inverses in SL₂(ℤ), where every element has determinant one."
+    },
+    {
+      "declaration": "StableKnotVolume.braidMatrix",
+      "kind": "nat_truncating_sub",
+      "justification": "There are exactly two possible values of the index in Fin (3 − 1), so the branch after index zero represents the second generator."
+    },
+    {
+      "declaration": "StableKnotVolume.braidOf",
+      "kind": "division_operator",
+      "justification": "A false sign selects inversion in the presented group. This includes every inverse letter without any scalar denominator."
+    },
+    {
+      "declaration": "StableKnotVolume.braidOf",
+      "kind": "nat_truncating_sub",
+      "justification": "Fin (n − 1) is shared by the word and presentation. At small arity the empty word maps to the identity."
+    },
+    {
+      "declaration": "StableKnotVolume.braidRels",
+      "kind": "division_operator",
+      "justification": "Each relator multiplies one word by the inverse of the other in the free group. This is a group operation."
+    },
+    {
+      "declaration": "StableKnotVolume.braidRels",
+      "kind": "nat_truncating_sub",
+      "justification": "The arity counts adjacent strand pairs. At n ≤ 1 there are no such pairs, and the relations test distances by addition."
+    },
+    {
+      "declaration": "StableKnotVolume.c0",
+      "kind": "division_operator",
+      "justification": "log_goldenRatio_pos proves the denominator in vTet divided by log g is strictly positive."
+    },
+    {
+      "declaration": "StableKnotVolume.c0",
+      "kind": "junk_value_api",
+      "justification": "The golden ratio is greater than one. log_goldenRatio_bounds gives a positive log, excluding any exceptional log value."
+    },
+    {
+      "declaration": "StableKnotVolume.entropy_volume_and_three_braid_determinant",
+      "kind": "division_operator",
+      "justification": "GL inverses are units and the halves divide by two. For the weave quotient, tendsto_log_linkDet_weave gives a positive limit of log determinant divided by n, hence eventual nonvanishing. Initial totalized ratios cannot affect the limit."
+    },
+    {
+      "declaration": "StableKnotVolume.entropy_volume_and_three_braid_determinant",
+      "kind": "junk_value_api",
+      "justification": "Determinants cast from ℕ are nonnegative. stretch_spec gives stretch above one. The odd case has determinant T + 2 ≥ 5 by exists_trace_of_isConj and linkDet_three, so arcosh and log are in range. The weave log grows eventually by tendsto_log_linkDet_weave."
+    },
+    {
+      "declaration": "StableKnotVolume.entropy_volume_and_three_braid_determinant",
+      "kind": "nat_truncating_sub",
+      "justification": "The braid arities reduce to two and four. Twist exponents are integers and the limit ranges over natural indices without a truncated shift."
+    },
+    {
+      "declaration": "StableKnotVolume.fiveWord",
+      "kind": "nat_truncating_sub",
+      "justification": "The five-strand alphabet has four indices, including index three. The block uses indices 1,2,1 four times followed by 0 and 3."
+    },
+    {
+      "declaration": "StableKnotVolume.five_braid_volume_gt",
+      "kind": "junk_value_api",
+      "justification": "Nat.card is zero on infinite and empty fibres. The equality to two forces actual two-point fibres, proved in exists_doubleCover via integer units."
+    },
+    {
+      "declaration": "StableKnotVolume.five_braid_volume_gt",
+      "kind": "nat_truncating_sub",
+      "justification": "The displayed difference 8 N vTet − 553.2 is real because vTet is real. The lower bound can be negative for small N."
+    },
+    {
+      "declaration": "StableKnotVolume.fullTwist",
+      "kind": "nat_truncating_sub",
+      "justification": "The cube uses the two generators of Fin (3 − 1). Its exponent is a fixed positive natural number."
+    },
+    {
+      "declaration": "StableKnotVolume.hypDist",
+      "kind": "division_operator",
+      "justification": "The H3 subtype gives strictly positive heights, so twice their product is positive and the arcosh argument is at least one."
+    },
+    {
+      "declaration": "StableKnotVolume.hypVol",
+      "kind": "division_operator",
+      "justification": "The density divides by the cube of a strictly positive height on the subtype H3."
+    },
+    {
+      "declaration": "StableKnotVolume.kin_kojima_takasawa_punctured_disc",
+      "kind": "division_operator",
+      "justification": "For qualifying axis complements, HasHypVolume.pos and vol_eq give positive denominator. The proof establishes hyp1 for weave 1 and c0_pos makes 2 c₀ positive."
+    },
+    {
+      "declaration": "StableKnotVolume.kin_kojima_takasawa_punctured_disc",
+      "kind": "junk_value_api",
+      "justification": "FKPBraidAndAxis gives genericity, then three_le_abs_trace_of_isGeneric, monodromy_braidOf and stretch_spec put every log argument above one, including the exhibited weave."
+    },
+    {
+      "declaration": "StableKnotVolume.kin_kojima_takasawa_punctured_torus",
+      "kind": "division_operator",
+      "justification": "The trace cutoff yields realized positive volume by the bundle result, HasHypVolume.pos and vol_eq. LR qualifies and c0_pos rules out division by zero in 1/c₀."
+    },
+    {
+      "declaration": "StableKnotVolume.kin_kojima_takasawa_punctured_torus",
+      "kind": "junk_value_api",
+      "justification": "Under the inclusive trace cutoff stretch_spec gives a real stretch greater than one. LR has trace three."
+    },
+    {
+      "declaration": "StableKnotVolume.lob",
+      "kind": "junk_value_api",
+      "justification": "intervalIntegrable_logSin handles the logarithmic singularities on finite intervals. Values assigned at isolated zeros of sine do not alter the oriented integral."
+    },
+    {
+      "declaration": "StableKnotVolume.power_braid_volume_gt",
+      "kind": "division_operator",
+      "justification": "The inverse of the power s2 ^ b is taken in the braid group. All group elements are invertible."
+    },
+    {
+      "declaration": "StableKnotVolume.power_braid_volume_gt",
+      "kind": "nat_truncating_sub",
+      "justification": "The type has the two indices of a three-strand word. The subtraction of 276.6 takes place in ℝ even for n = 2."
+    },
+    {
+      "declaration": "StableKnotVolume.punctured_torus_bundle_volume_gap",
+      "kind": "division_operator",
+      "justification": "The conjugator is a GL unit and the real denominator in the gap is the nonzero constant 100."
+    },
+    {
+      "declaration": "StableKnotVolume.punctured_torus_bundle_volume_gap",
+      "kind": "junk_value_api",
+      "justification": "The trace hypothesis implies stretch above one by stretch_spec. The exclusion of signed powers leaves that hypothesis intact."
+    },
+    {
+      "declaration": "StableKnotVolume.punctured_torus_bundle_volume_gap",
+      "kind": "nat_truncating_sub",
+      "justification": "Both c₀ log λ and 1/100 are real. The difference in the bound has no natural truncation."
+    },
+    {
+      "declaration": "StableKnotVolume.punctured_torus_bundle_volume_le",
+      "kind": "division_operator",
+      "justification": "P belongs to GL₂(ℤ). The inverse in the conjugacy criterion is its two-sided group inverse for either determinant sign."
+    },
+    {
+      "declaration": "StableKnotVolume.punctured_torus_bundle_volume_le",
+      "kind": "junk_value_api",
+      "justification": "The real logarithm is applied to stretch above one, explicitly stated and established using stretch_spec for both signs of the trace."
+    },
+    {
+      "declaration": "StableKnotVolume.s1",
+      "kind": "nat_truncating_sub",
+      "justification": "Index zero belongs to Fin (3 − 1) and designates the first adjacent pair."
+    },
+    {
+      "declaration": "StableKnotVolume.s2",
+      "kind": "nat_truncating_sub",
+      "justification": "Index one belongs to Fin (3 − 1) and designates the second adjacent pair."
+    },
+    {
+      "declaration": "StableKnotVolume.segment",
+      "kind": "nat_truncating_sub",
+      "justification": "The word uses the adjacent-pair arity. The coefficient test compares natural indices for equality and uses length plus one levels."
+    },
+    {
+      "declaration": "StableKnotVolume.segment",
+      "kind": "shadows_library_name",
+      "justification": "The local segment is a polynomial indicator of a level and strand. In alexanderMatrix each occurrence selects a coefficient of an arc variable."
+    },
+    {
+      "declaration": "StableKnotVolume.strandPoints",
+      "kind": "division_operator",
+      "justification": "The midpoint and signed radial offsets divide by two in ℂ. The divisor is nonzero."
+    },
+    {
+      "declaration": "StableKnotVolume.strandPoints",
+      "kind": "nat_truncating_sub",
+      "justification": "Fin (n − 1) ensures a valid adjacent pair whenever a letter exists. The closure limits t to [0,1], with a missing letter at the final endpoint returning the resting positions."
+    },
+    {
+      "declaration": "StableKnotVolume.stretch",
+      "kind": "junk_value_api",
+      "justification": "The set of magnitudes may be empty off the trace domain. eigenvalue_iff_quadratic and stretch_spec establish an attained maximum above one on that domain. Genericity supplies the cutoff in the axis quotient."
+    },
+    {
+      "declaration": "StableKnotVolume.threeWord",
+      "kind": "nat_truncating_sub",
+      "justification": "The alphabet has indices zero and one, so eight first letters and one inverse second letter fit exactly."
+    },
+    {
+      "declaration": "StableKnotVolume.three_braid_volume_lt_two_pi_log_det",
+      "kind": "junk_value_api",
+      "justification": "The determinant cutoff is inclusive at three and guarantees a positive real argument of log throughout the bound."
+    },
+    {
+      "declaration": "StableKnotVolume.vOct",
+      "kind": "division_operator",
+      "justification": "The endpoint π/4 divides by the nonzero real constant four."
+    },
+    {
+      "declaration": "StableKnotVolume.vOct",
+      "kind": "junk_value_api",
+      "justification": "intervalIntegrable_logSin covers the endpoint singularity, and Sanity.vOct_eq uses Real.log_abs to identify this integral with eight times lob at π/4."
+    },
+    {
+      "declaration": "StableKnotVolume.vTet",
+      "kind": "division_operator",
+      "justification": "The endpoint π/3 divides by the nonzero real constant three."
+    },
+    {
+      "declaration": "StableKnotVolume.vTet",
+      "kind": "junk_value_api",
+      "justification": "intervalIntegrable_logSin justifies integration and vTet_eq_three_lob gives three times lob at π/3. The isolated zero at the endpoint does not change the integral."
+    },
+    {
+      "declaration": "StableKnotVolume.vol",
+      "kind": "junk_value_api",
+      "justification": "The real infimum could default on an empty set. For realized volumes HasHypVolume.unique under rigidity gives a singleton and vol_eq recovers its positive value. Eventual hyperbolicity suffices in the weave limit."
+    },
+    {
+      "declaration": "StableKnotVolume.weave",
+      "kind": "nat_truncating_sub",
+      "justification": "Fin (3 − 1) contains both indices of the repeated signed pair. Replication at zero gives the empty word without losing any positive index."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "external_hypotheses": [
+    {
+      "citation": "Mostow-Prasad rigidity theorem, in dimension 3: G. Prasad (1973), Strong rigidity of Q-rank 1 lattices, Invent. Math. 21, 255-286, extending G. D. Mostow's rigidity theorem from closed manifolds to manifolds of finite volume",
+      "class": "external_literature_not_in_mathlib",
+      "name": "StableKnotVolume.MostowPrasadRigidity"
+    },
+    {
+      "citation": "J. Milnor (1982), Hyperbolic geometry: the first 150 years, Bull. Amer. Math. Soc. 6, 9-24: the volume of an ideal tetrahedron with dihedral angles α, β, γ is Lob α + Lob β + Lob γ",
+      "class": "external_literature_not_in_mathlib",
+      "name": "StableKnotVolume.MilnorIdealVolume"
+    },
+    {
+      "citation": "F. Guéritaud (2006), On canonical triangulations of once-punctured torus bundles and two-bridge link complements, Geom. Topol. 10, 1239-1284, arXiv:math/0406242: the layered triangulation of Sections 3 and 4 with the angles found in the proof of Theorem 1.1",
+      "class": "external_literature_not_in_mathlib",
+      "name": "StableKnotVolume.GueritaudTriangulation"
+    },
+    {
+      "citation": "Theorem 1.1 in F. Guéritaud (2006), On canonical triangulations of once-punctured torus bundles and two-bridge link complements, Geom. Topol. 10, 1239-1284, arXiv:math/0406242",
+      "class": "external_literature_not_in_mathlib",
+      "name": "StableKnotVolume.GueritaudHyperbolicity"
+    },
+    {
+      "citation": "Theorem B.1 in D. Futer's appendix to F. Guéritaud (2006), On canonical triangulations of once-punctured torus bundles and two-bridge link complements, Geom. Topol. 10, 1239-1284, arXiv:math/0406242",
+      "class": "external_literature_not_in_mathlib",
+      "name": "StableKnotVolume.FuterVolumeBounds"
+    },
+    {
+      "citation": "Theorem 5.2 in D. Futer, E. Kalfagianni and J. Purcell (2010), Cusp areas of Farey manifolds and applications to knot theory, IMRN 2010, no. 23, 4434-4497, arXiv:0808.2716",
+      "class": "external_literature_not_in_mathlib",
+      "name": "StableKnotVolume.FKPBraidAndAxis"
+    },
+    {
+      "citation": "Theorem 5.5 in D. Futer, E. Kalfagianni and J. Purcell (2010), Cusp areas of Farey manifolds and applications to knot theory, IMRN 2010, no. 23, 4434-4497, arXiv:0808.2716",
+      "class": "external_literature_not_in_mathlib",
+      "name": "StableKnotVolume.FKPClosedThreeBraid"
+    },
+    {
+      "citation": "Theorem 6.5.6 in W. P. Thurston (1980), The Geometry and Topology of Three-Manifolds, lecture notes, Princeton University; page 138 of the electronic version 1.1 (March 2002), https://library.slmath.org/books/gt3m/",
+      "class": "external_literature_not_in_mathlib",
+      "name": "StableKnotVolume.ThurstonVolumeDecrease"
+    },
+    {
+      "citation": "Theorem 5.6 in D. Futer, E. Kalfagianni and J. Purcell (2010), Cusp areas of Farey manifolds and applications to knot theory, IMRN 2010, no. 23, 4434-4497, arXiv:0808.2716",
+      "class": "external_literature_not_in_mathlib",
+      "name": "StableKnotVolume.FKPThreeBraidVolume"
+    },
+    {
+      "citation": "Proposition 2.7 in B. Farb and D. Margalit (2012), A Primer on Mapping Class Groups, Princeton University Press",
+      "class": "external_literature_not_in_mathlib",
+      "name": "StableKnotVolume.FarbMargalitFourPunctures"
+    }
+  ],
+  "open_problems": []
+}

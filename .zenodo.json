@@ -1,0 +1,250 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Proof of the Kin-Kojima-Takasawa entropy-volume conjecture for once-punctured torus bundles",
+  "description": "For A in SL(2,ℤ) with |trace A| ≥ 3, the once-punctured torus bundle M_A satisfies vol(M_A) ≤ c₀ log λ(A), where c₀ = v_tet/log((1+√5)/2) and v_tet is the regular ideal tetrahedron volume. Equality holds exactly for GL(2,ℤ) conjugates of ±(LR)ᵏ with k ≥ 1. The minimum of log λ(A)/vol(M_A) is 1/c₀, the first equality of Kin, Kojima and Takasawa’s Conjecture 5.4. For the three-punctured disc, take 3-braids whose closure together with the axis has hyperbolic complement X. The minimum of log λ(B)/vol(X), with λ(B) the stretch factor of the braid matrix B, is 1/(2c₀), attained at s₁ s₂⁻¹. The classical entropy interpretation lies outside Lean. Every hyperbolic closed 3-braid K satisfies vol(K) < 4c₀ arsinh(√(det K)/2) with optimal c₀. Hyperbolic closed 5-braids have unbounded volume even at determinant zero. Lean proves all 8 compared theorems under explicit published hypotheses, five for the torus, seven for the disc and ten in total. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "hyperbolic 3-manifolds",
+    "once-punctured torus bundles",
+    "topological entropy",
+    "figure-eight knot",
+    "closed braids",
+    "knot determinant",
+    "math.GT",
+    "math.DS",
+    "MSC 2020: 57K32",
+    "MSC 2020: 57K10",
+    "MSC 2020: 57K14",
+    "MSC 2020: 57K20",
+    "MSC 2020: 37B40"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25713991",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/entropy-bounds-volume-punctured-torus-bundles",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:0812.2941",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.2140/gt.2006.10.1239",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1093/imrn/rnq037",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1090/S0273-0979-1982-14958-8",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BF01418789",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://library.slmath.org/books/gt3m/PDF/6.pdf",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1515/9781400839049",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2140/gt.2018.22.2403",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1704.02344",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.2140/agt.2016.16.3301",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1112/jlms/jdw062",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:math/0612138",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.2140/agt.2004.4.1111",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:0712.0866",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1007/s00222-014-0537-9",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2140/pjm.2007.232.423",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2411.11711",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1090/S0002-9947-1988-0930079-9",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:math/9801045",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1515/9781400881420",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2206.03157",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2207.14089",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1016/j.nuclphysb.2022.115800",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:math/0606435",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1406.7337",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1102.3742",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1112/jlms.12200",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s00209-015-1426-7",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://library.slmath.org/books/gt3m/PDF/7.pdf",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.2140/gt.2015.19.2155",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2312.14255",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2609.14931",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:math/0409205",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2610.21885",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.5281/zenodo.23867651",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25468224",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24871989",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:math/0606255",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2006.07079",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2612.08535",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "https://oeis.org/A004146",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+}

@@ -1,0 +1,440 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "60ecd58ba12e247a76e05d18ed4e87f78019392c514d141523ccecae9f94217a",
+    "lake-manifest.json": "785dd6319b682d43333110daad727e45ab91c9c77293d723af8fe2715b982122",
+    "lakefile.toml": "35cc71780e1b0a818418fbbe7bb4d2f0740b2f73508b644eb1c8e257255d5c4e",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "05d7f531671fdba488b50010bc47e0d1ced77703b5c85af0ad03bdf56086c843",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "StableKnotVolume.BraidGroup",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "StableKnotVolume.BraidWord",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "StableKnotVolume.Compl",
+        "details": [
+          "Compl"
+        ],
+        "kind": "shadows_library_name"
+      },
+      {
+        "declaration": "StableKnotVolume.FKPClosedThreeBraid",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "StableKnotVolume.FKPThreeBraidVolume",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "StableKnotVolume.GueritaudTriangulation",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "StableKnotVolume.IsGeneric",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "StableKnotVolume.MostowPrasadRigidity",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Equiv.Perm"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StableKnotVolume.alexanderMatrix",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "StableKnotVolume.alexanderPoly",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "StableKnotVolume.altBraid",
+        "details": [
+          "Inv.inv"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StableKnotVolume.altBraid",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "StableKnotVolume.braidMatrix",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Matrix.SpecialLinearGroup"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StableKnotVolume.braidMatrix",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "StableKnotVolume.braidOf",
+        "details": [
+          "Inv.inv"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StableKnotVolume.braidOf",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "StableKnotVolume.braidRels",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at FreeGroup"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StableKnotVolume.braidRels",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "StableKnotVolume.c0",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StableKnotVolume.c0",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "StableKnotVolume.entropy_volume_and_three_braid_determinant",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real",
+          "Inv.inv",
+          "Inv.inv at Matrix.GeneralLinearGroup"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StableKnotVolume.entropy_volume_and_three_braid_determinant",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "StableKnotVolume.entropy_volume_and_three_braid_determinant",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "StableKnotVolume.fiveWord",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "StableKnotVolume.five_braid_volume_gt",
+        "details": [
+          "Nat.card"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "StableKnotVolume.fullTwist",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "StableKnotVolume.hypDist",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StableKnotVolume.hypVol",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StableKnotVolume.kin_kojima_takasawa_punctured_disc",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StableKnotVolume.kin_kojima_takasawa_punctured_disc",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "StableKnotVolume.kin_kojima_takasawa_punctured_torus",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StableKnotVolume.kin_kojima_takasawa_punctured_torus",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "StableKnotVolume.lob",
+        "details": [
+          "Real.log",
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "StableKnotVolume.power_braid_volume_gt",
+        "details": [
+          "Inv.inv"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StableKnotVolume.power_braid_volume_gt",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "StableKnotVolume.punctured_torus_bundle_volume_gap",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real",
+          "Inv.inv",
+          "Inv.inv at Matrix.GeneralLinearGroup"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StableKnotVolume.punctured_torus_bundle_volume_gap",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "StableKnotVolume.punctured_torus_bundle_volume_le",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Matrix.GeneralLinearGroup"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StableKnotVolume.punctured_torus_bundle_volume_le",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "StableKnotVolume.s1",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "StableKnotVolume.s2",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "StableKnotVolume.segment",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "StableKnotVolume.segment",
+        "details": [
+          "segment"
+        ],
+        "kind": "shadows_library_name"
+      },
+      {
+        "declaration": "StableKnotVolume.strandPoints",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Complex"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StableKnotVolume.strandPoints",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "StableKnotVolume.stretch",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "StableKnotVolume.threeWord",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "StableKnotVolume.three_braid_volume_lt_two_pi_log_det",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "StableKnotVolume.vOct",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StableKnotVolume.vOct",
+        "details": [
+          "Real.log",
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "StableKnotVolume.vTet",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StableKnotVolume.vTet",
+        "details": [
+          "Real.log",
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "StableKnotVolume.vol",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "StableKnotVolume.weave",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      }
+    ],
+    "nonvacuity": {
+      "StableKnotVolume.entropy_volume_and_three_braid_determinant": "∃ (_ : StableKnotVolume.MostowPrasadRigidity) (_ : StableKnotVolume.MilnorIdealVolume) (_ : StableKnotVolume.GueritaudTriangulation) (_ : StableKnotVolume.GueritaudHyperbolicity) (_ : StableKnotVolume.FuterVolumeBounds) (_ : StableKnotVolume.FKPBraidAndAxis) (_ : StableKnotVolume.FKPClosedThreeBraid) (_ : StableKnotVolume.FKPThreeBraidVolume) (_ : StableKnotVolume.ThurstonVolumeDecrease) (_ : StableKnotVolume.FarbMargalitFourPunctures), True",
+      "StableKnotVolume.five_braid_volume_gt": "∃ (_ : StableKnotVolume.MostowPrasadRigidity) (_ : StableKnotVolume.FKPThreeBraidVolume) (N : ℕ) (_ : 2 ≤ N), True",
+      "StableKnotVolume.kin_kojima_takasawa_punctured_disc": "∃ (_ : StableKnotVolume.MostowPrasadRigidity) (_ : StableKnotVolume.MilnorIdealVolume) (_ : StableKnotVolume.GueritaudTriangulation) (_ : StableKnotVolume.GueritaudHyperbolicity) (_ : StableKnotVolume.FuterVolumeBounds) (_ : StableKnotVolume.FKPBraidAndAxis) (_ : StableKnotVolume.FarbMargalitFourPunctures), True",
+      "StableKnotVolume.kin_kojima_takasawa_punctured_torus": "∃ (_ : StableKnotVolume.MostowPrasadRigidity) (_ : StableKnotVolume.MilnorIdealVolume) (_ : StableKnotVolume.GueritaudTriangulation) (_ : StableKnotVolume.GueritaudHyperbolicity) (_ : StableKnotVolume.FuterVolumeBounds), True",
+      "StableKnotVolume.power_braid_volume_gt": "∃ (_ : StableKnotVolume.MostowPrasadRigidity) (_ : StableKnotVolume.FKPThreeBraidVolume) (a : ℕ) (b : ℕ) (n : ℕ) (w : StableKnotVolume.BraidWord 3) (_ : 1 ≤ a) (_ : 1 ≤ b) (_ : 2 ≤ n) (_ : IsConj (StableKnotVolume.braidOf w) ((StableKnotVolume.s1 ^ a * (StableKnotVolume.s2 ^ b)⁻¹) ^ n)), True",
+      "StableKnotVolume.punctured_torus_bundle_volume_gap": "∃ (_ : StableKnotVolume.MostowPrasadRigidity) (_ : StableKnotVolume.MilnorIdealVolume) (_ : StableKnotVolume.GueritaudTriangulation) (_ : StableKnotVolume.GueritaudHyperbolicity) (_ : StableKnotVolume.FuterVolumeBounds) (A : Matrix.SpecialLinearGroup (Fin 2) ℤ) (_ : 3 ≤ |(↑A).trace|) (_ : ¬∃ (P : GL (Fin 2) ℤ) (k : ℕ), 1 ≤ k ∧ (↑P * ↑A * ↑P⁻¹ = ↑((StableKnotVolume.matL * StableKnotVolume.matR) ^ k) ∨ ↑P * ↑A * ↑P⁻¹ = -↑((StableKnotVolume.matL * StableKnotVolume.matR) ^ k))), True",
+      "StableKnotVolume.punctured_torus_bundle_volume_le": "∃ (_ : StableKnotVolume.MostowPrasadRigidity) (_ : StableKnotVolume.MilnorIdealVolume) (_ : StableKnotVolume.GueritaudTriangulation) (_ : StableKnotVolume.GueritaudHyperbolicity) (_ : StableKnotVolume.FuterVolumeBounds) (A : Matrix.SpecialLinearGroup (Fin 2) ℤ) (_ : 3 ≤ |(↑A).trace|), True",
+      "StableKnotVolume.three_braid_volume_lt_two_pi_log_det": "∃ (_ : StableKnotVolume.MostowPrasadRigidity) (_ : StableKnotVolume.MilnorIdealVolume) (_ : StableKnotVolume.GueritaudTriangulation) (_ : StableKnotVolume.GueritaudHyperbolicity) (_ : StableKnotVolume.FuterVolumeBounds) (_ : StableKnotVolume.FKPBraidAndAxis) (_ : StableKnotVolume.FKPClosedThreeBraid) (_ : StableKnotVolume.ThurstonVolumeDecrease) (_ : StableKnotVolume.FarbMargalitFourPunctures), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "StableKnotVolume.entropy_volume_and_three_braid_determinant": "b801be32d692b0e21e41e5e9394ccb7fe476d96c0a760a232b8c8ca2b4464796",
+      "StableKnotVolume.five_braid_volume_gt": "29841776f794490de14d0f1016b753f442fd2b72ffbdaf8ecf95e12d13764dda",
+      "StableKnotVolume.kin_kojima_takasawa_punctured_disc": "1fe8a3acf11cb7a13d6e4fedd6d7c49d72c67dd870dafcdb4824089402c86544",
+      "StableKnotVolume.kin_kojima_takasawa_punctured_torus": "b0c01aa22dc3b46023cea0da01532bea41de679a77de1f3c786357ef6f07d32b",
+      "StableKnotVolume.power_braid_volume_gt": "4cfc4ac84191bdff525f7d8e6cdbc05691fe2b96b68dc6246dd66f92a86ab15b",
+      "StableKnotVolume.punctured_torus_bundle_volume_gap": "e220c05f987e1a4f0ce8603f893a8ddd4901358019bc7f233c4f38c63a3e4e21",
+      "StableKnotVolume.punctured_torus_bundle_volume_le": "3e21713a82f2732543b813e9b687a04bc7d34a11a07d78f2ca333f57382f108a",
+      "StableKnotVolume.three_braid_volume_lt_two_pi_log_det": "f626aa6d3695e80b2824d792ea1a97dc4d501b2f00574f36e212638fda7ea183"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "EntropyBoundsVolumePuncturedTorusBundles"
+}

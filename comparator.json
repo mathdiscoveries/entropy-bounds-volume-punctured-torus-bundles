@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "StableKnotVolume.punctured_torus_bundle_volume_le",
+    "StableKnotVolume.kin_kojima_takasawa_punctured_torus",
+    "StableKnotVolume.entropy_volume_and_three_braid_determinant",
+    "StableKnotVolume.punctured_torus_bundle_volume_gap",
+    "StableKnotVolume.kin_kojima_takasawa_punctured_disc",
+    "StableKnotVolume.three_braid_volume_lt_two_pi_log_det",
+    "StableKnotVolume.power_braid_volume_gt",
+    "StableKnotVolume.five_braid_volume_gt"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": false
+}

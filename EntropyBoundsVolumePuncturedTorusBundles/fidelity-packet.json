@@ -1,0 +1,925 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.BraidGroup",
+      "type": "ℕ → Type",
+      "value": "fun (n : ℕ) => PresentedGroup (StableKnotVolume.braidRels n)"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.BraidWord",
+      "type": "ℕ → Type",
+      "value": "fun (n : ℕ) => List (Fin (n - 1) × Bool)"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.Compl",
+      "type": "Set StableKnotVolume.S3 → Type",
+      "value": "fun (K : Set StableKnotVolume.S3) => { x : StableKnotVolume.S3 // x ∉ K }"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.FKPBraidAndAxis",
+      "type": "Prop",
+      "value": "∀ (w : StableKnotVolume.BraidWord 3),\n  StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid w ∪ StableKnotVolume.braidAxis)) ↔\n    StableKnotVolume.IsGeneric (StableKnotVolume.braidOf w)"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.FKPClosedThreeBraid",
+      "type": "Prop",
+      "value": "∀ (w : StableKnotVolume.BraidWord 3),\n  StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid w)) ↔\n    StableKnotVolume.IsGeneric (StableKnotVolume.braidOf w) ∧\n      ¬∃ (p : ℤ) (q : ℤ), IsConj (StableKnotVolume.braidOf w) (StableKnotVolume.s1 ^ p * StableKnotVolume.s2 ^ q)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "StableKnotVolume.FKPThreeBraidVolume",
+      "type": "Prop",
+      "value": "∀ (w : StableKnotVolume.BraidWord 3) (m : ℤ) (k : ℕ) (p q : Fin k → ℕ),\n  1 ≤ k →\n    (∀ (i : Fin k), 1 ≤ p i ∧ 1 ≤ q i) →\n      IsConj (StableKnotVolume.braidOf w) (StableKnotVolume.fullTwist ^ m * StableKnotVolume.altBraid p q) →\n        (¬∃ (a : ℤ) (b : ℤ), IsConj (StableKnotVolume.braidOf w) (StableKnotVolume.s1 ^ a * StableKnotVolume.s2 ^ b)) →\n          ∃ (v : ℝ),\n            StableKnotVolume.HasHypVolume (StableKnotVolume.Compl (StableKnotVolume.closedBraid w)) v ∧\n              4 * ↑k * StableKnotVolume.vTet - 276.6 < v ∧ v < 4 * ↑k * StableKnotVolume.vOct",
+      "value_typed": "∀ (w : StableKnotVolume.BraidWord 3) (m : ℤ) (k : ℕ) (p q : Fin k → ℕ),\n  1 ≤ k →\n    (∀ (i : Fin k), 1 ≤ p i ∧ 1 ≤ q i) →\n      IsConj (StableKnotVolume.braidOf w) (StableKnotVolume.fullTwist ^ m * StableKnotVolume.altBraid p q) →\n        (¬∃ (a : ℤ) (b : ℤ), IsConj (StableKnotVolume.braidOf w) (StableKnotVolume.s1 ^ a * StableKnotVolume.s2 ^ b)) →\n          ∃ (v : ℝ),\n            StableKnotVolume.HasHypVolume (StableKnotVolume.Compl (StableKnotVolume.closedBraid w)) v ∧\n              4 * (↑k : ℝ) * StableKnotVolume.vTet - 276.6 < v ∧ v < 4 * (↑k : ℝ) * StableKnotVolume.vOct"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "StableKnotVolume.FarbMargalitFourPunctures",
+      "type": "Prop",
+      "value": "∀ (F : StableKnotVolume.PuncturedPlane ≃ₜ StableKnotVolume.PuncturedPlane) (B : Matrix.SpecialLinearGroup (Fin 2) ℤ),\n  StableKnotVolume.IsPillowLift (⇑F) B →\n    ∃ (H : ↑unitInterval → StableKnotVolume.PuncturedPlane ≃ₜ StableKnotVolume.PuncturedPlane),\n      (Continuous fun (p : ↑unitInterval × StableKnotVolume.PuncturedPlane) => (H p.1) p.2) ∧\n        (Continuous fun (p : ↑unitInterval × StableKnotVolume.PuncturedPlane) => (H p.1).symm p.2) ∧\n          (∀ (s : ↑unitInterval), StableKnotVolume.IsPillowLift (⇑(H s)) B) ∧\n            H 0 = F ∧ ∀ (x : StableKnotVolume.PuncturedPlane) (i : Fin 2), ↑((H 1) x) i = ∑ j : Fin 2, ↑(↑B i j) * ↑x j",
+      "value_typed": "∀ (F : StableKnotVolume.PuncturedPlane ≃ₜ StableKnotVolume.PuncturedPlane) (B : Matrix.SpecialLinearGroup (Fin 2) ℤ),\n  StableKnotVolume.IsPillowLift (⇑F : StableKnotVolume.PuncturedPlane → StableKnotVolume.PuncturedPlane) B →\n    ∃ (H : (↑unitInterval : Type) → StableKnotVolume.PuncturedPlane ≃ₜ StableKnotVolume.PuncturedPlane),\n      (Continuous fun (p : (↑unitInterval : Type) × StableKnotVolume.PuncturedPlane) =>\n          (H p.1 : StableKnotVolume.PuncturedPlane → StableKnotVolume.PuncturedPlane) p.2) ∧\n        (Continuous fun (p : (↑unitInterval : Type) × StableKnotVolume.PuncturedPlane) =>\n            ((H p.1).symm : StableKnotVolume.PuncturedPlane → StableKnotVolume.PuncturedPlane) p.2) ∧\n          (∀ (s : (↑unitInterval : Type)),\n              StableKnotVolume.IsPillowLift (⇑(H s) : StableKnotVolume.PuncturedPlane → StableKnotVolume.PuncturedPlane)\n                B) ∧\n            H 0 = F ∧\n              ∀ (x : StableKnotVolume.PuncturedPlane) (i : Fin 2),\n                (↑((H 1 : StableKnotVolume.PuncturedPlane → StableKnotVolume.PuncturedPlane) x) : Fin 2 → ℝ) i =\n                  ∑ j : Fin 2, (↑((↑B : Matrix (Fin 2) (Fin 2) ℤ) i j) : ℝ) * (↑x : Fin 2 → ℝ) j"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "StableKnotVolume.FuterVolumeBounds",
+      "type": "Prop",
+      "value": "∀ (n : ℕ) (a b : Fin n → ℕ),\n  1 ≤ n →\n    (∀ (i : Fin n), 1 ≤ a i ∧ 1 ≤ b i) →\n      ∀ (v : ℝ),\n        StableKnotVolume.HasHypVolume\n            (StableKnotVolume.MappingTorus\n              (List.ofFn fun (i : Fin n) => StableKnotVolume.matR ^ a i * StableKnotVolume.matL ^ b i).prod)\n            v →\n          2 * ↑n * StableKnotVolume.vTet ≤ v ∧ v < 2 * ↑n * StableKnotVolume.vOct",
+      "value_typed": "∀ (n : ℕ) (a b : Fin n → ℕ),\n  1 ≤ n →\n    (∀ (i : Fin n), 1 ≤ a i ∧ 1 ≤ b i) →\n      ∀ (v : ℝ),\n        StableKnotVolume.HasHypVolume\n            (StableKnotVolume.MappingTorus\n              (List.ofFn fun (i : Fin n) => StableKnotVolume.matR ^ a i * StableKnotVolume.matL ^ b i).prod)\n            v →\n          2 * (↑n : ℝ) * StableKnotVolume.vTet ≤ v ∧ v < 2 * (↑n : ℝ) * StableKnotVolume.vOct"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.GueritaudHyperbolicity",
+      "type": "Prop",
+      "value": "∀ (A : Matrix.SpecialLinearGroup (Fin 2) ℤ),\n  2 < |(↑A).trace| → StableKnotVolume.IsHyperbolic (StableKnotVolume.MappingTorus A)",
+      "value_typed": "∀ (A : Matrix.SpecialLinearGroup (Fin 2) ℤ),\n  2 < |(↑A : Matrix (Fin 2) (Fin 2) ℤ).trace| → StableKnotVolume.IsHyperbolic (StableKnotVolume.MappingTorus A)"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.GueritaudTriangulation",
+      "type": "Prop",
+      "value": "∀ (W : List Bool),\n  true ∈ W →\n    false ∈ W →\n      ∃ (θ : Fin W.length → Fin 3 → ℝ),\n        (∀ (j : Fin W.length) (a : Fin 3), 0 < θ j a) ∧\n          (∀ (j : Fin W.length), θ j 0 + θ j 1 + θ j 2 = Real.pi) ∧\n            (∀ (i : Fin W.length) (a : Fin 2),\n                ∑ᶠ (q : ℤ),\n                    ∑ j : Fin W.length,\n                      StableKnotVolume.layerAngle\n                        (StableKnotVolume.wordMat W ^ q * StableKnotVolume.wordMat (List.take (↑j) W)) (W.get j) (θ j)\n                        ((↑(StableKnotVolume.wordMat (List.take (↑i) W))).mulVec (Pi.single a 1)) =\n                  2 * Real.pi) ∧\n              StableKnotVolume.HasHypVolume (StableKnotVolume.MappingTorus (StableKnotVolume.wordMat W))\n                (∑ j : Fin W.length, (StableKnotVolume.hypVol (StableKnotVolume.idealTet (θ j 1) (θ j 2))).toReal)",
+      "value_typed": "∀ (W : List Bool),\n  true ∈ W →\n    false ∈ W →\n      ∃ (θ : Fin W.length → Fin 3 → ℝ),\n        (∀ (j : Fin W.length) (a : Fin 3), 0 < θ j a) ∧\n          (∀ (j : Fin W.length), θ j 0 + θ j 1 + θ j 2 = Real.pi) ∧\n            (∀ (i : Fin W.length) (a : Fin 2),\n                ∑ᶠ (q : ℤ),\n                    ∑ j : Fin W.length,\n                      StableKnotVolume.layerAngle\n                        (StableKnotVolume.wordMat W ^ q * StableKnotVolume.wordMat (List.take (↑j : ℕ) W)) (W.get j)\n                        (θ j)\n                        ((↑(StableKnotVolume.wordMat (List.take (↑i : ℕ) W)) : Matrix (Fin 2) (Fin 2) ℤ).mulVec\n                          (Pi.single a 1)) =\n                  2 * Real.pi) ∧\n              StableKnotVolume.HasHypVolume (StableKnotVolume.MappingTorus (StableKnotVolume.wordMat W))\n                (∑ j : Fin W.length,\n                  ((StableKnotVolume.hypVol : Set StableKnotVolume.H3 → ENNReal)\n                      (StableKnotVolume.idealTet (θ j 1) (θ j 2))).toReal)"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.H3",
+      "type": "Type",
+      "value": "{ p : ℂ × ℝ // 0 < p.2 }"
+    },
+    {
+      "equations": [
+        {
+          "name": "StableKnotVolume.HasCovolume.eq_1",
+          "statement": "∀ (Γ : Subgroup (Equiv.Perm StableKnotVolume.H3)) (v : ℝ), StableKnotVolume.HasCovolume Γ v = ∃ (F : Set StableKnotVolume.H3), MeasureTheory.IsFundamentalDomain (↥Γ) F StableKnotVolume.hypVol ∧ (StableKnotVolume.hypVol : Set StableKnotVolume.H3 → ENNReal) F = ENNReal.ofReal v"
+        }
+      ],
+      "kind": "def",
+      "name": "StableKnotVolume.HasCovolume",
+      "type": "Subgroup (Equiv.Perm StableKnotVolume.H3) → ℝ → Prop",
+      "value": "fun (Γ : Subgroup (Equiv.Perm StableKnotVolume.H3)) (v : ℝ) =>\n  ∃ (F : Set StableKnotVolume.H3),\n    MeasureTheory.IsFundamentalDomain (↥Γ) F StableKnotVolume.hypVol ∧ StableKnotVolume.hypVol F = ENNReal.ofReal v",
+      "value_typed": "fun (Γ : Subgroup (Equiv.Perm StableKnotVolume.H3)) (v : ℝ) =>\n  ∃ (F : Set StableKnotVolume.H3),\n    MeasureTheory.IsFundamentalDomain (↥Γ) F StableKnotVolume.hypVol ∧\n      (StableKnotVolume.hypVol : Set StableKnotVolume.H3 → ENNReal) F = ENNReal.ofReal v"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.HasHypVolume",
+      "type": "(X : Type) → [TopologicalSpace X] → ℝ → Prop",
+      "value": "fun (X : Type) [TopologicalSpace X] (v : ℝ) =>\n  ∃ (Γ : Subgroup (Equiv.Perm StableKnotVolume.H3)),\n    StableKnotVolume.IsHyperbolicGroup Γ ∧\n      StableKnotVolume.HasCovolume Γ v ∧ Nonempty (X ≃ₜ MulAction.orbitRel.Quotient (↥Γ) StableKnotVolume.H3)"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.IsGeneric",
+      "type": "StableKnotVolume.BraidGroup 3 → Prop",
+      "value": "fun (b : StableKnotVolume.BraidGroup 3) =>\n  ∃ (m : ℤ) (k : ℕ) (p : Fin k → ℕ) (q : Fin k → ℕ),\n    1 ≤ k ∧\n      (∀ (i : Fin k), 1 ≤ p i ∧ 1 ≤ q i) ∧ IsConj b (StableKnotVolume.fullTwist ^ m * StableKnotVolume.altBraid p q)"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.IsHypIsometry",
+      "type": "Equiv.Perm StableKnotVolume.H3 → Prop",
+      "value": "fun (g : Equiv.Perm StableKnotVolume.H3) =>\n  ∀ (p q : StableKnotVolume.H3), StableKnotVolume.hypDist (g p) (g q) = StableKnotVolume.hypDist p q",
+      "value_typed": "fun (g : Equiv.Perm StableKnotVolume.H3) =>\n  ∀ (p q : StableKnotVolume.H3),\n    StableKnotVolume.hypDist ((g : StableKnotVolume.H3 → StableKnotVolume.H3) p)\n        ((g : StableKnotVolume.H3 → StableKnotVolume.H3) q) =\n      StableKnotVolume.hypDist p q"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.IsHyperbolic",
+      "type": "(X : Type) → [TopologicalSpace X] → Prop",
+      "value": "fun (X : Type) [TopologicalSpace X] => ∃ (v : ℝ), StableKnotVolume.HasHypVolume X v"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.IsHyperbolicGroup",
+      "type": "Subgroup (Equiv.Perm StableKnotVolume.H3) → Prop",
+      "value": "fun (Γ : Subgroup (Equiv.Perm StableKnotVolume.H3)) =>\n  (∀ g ∈ Γ, StableKnotVolume.IsHypIsometry g) ∧\n    (∀ g ∈ Γ, ∀ (p : StableKnotVolume.H3), g p = p → g = 1) ∧\n      ∀ (K : Set StableKnotVolume.H3),\n        IsCompact K → {g : Equiv.Perm StableKnotVolume.H3 | g ∈ Γ ∧ (⇑g '' K ∩ K).Nonempty}.Finite",
+      "value_typed": "fun (Γ : Subgroup (Equiv.Perm StableKnotVolume.H3)) =>\n  (∀ g ∈ Γ, StableKnotVolume.IsHypIsometry g) ∧\n    (∀ g ∈ Γ, ∀ (p : StableKnotVolume.H3), (g : StableKnotVolume.H3 → StableKnotVolume.H3) p = p → g = 1) ∧\n      ∀ (K : Set StableKnotVolume.H3),\n        IsCompact K →\n          {g : Equiv.Perm StableKnotVolume.H3 |\n              g ∈ Γ ∧ ((⇑g : StableKnotVolume.H3 → StableKnotVolume.H3) '' K ∩ K).Nonempty}.Finite"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "StableKnotVolume.IsPillowLift",
+      "type": "(StableKnotVolume.PuncturedPlane → StableKnotVolume.PuncturedPlane) → Matrix.SpecialLinearGroup (Fin 2) ℤ → Prop",
+      "value": "fun (F : StableKnotVolume.PuncturedPlane → StableKnotVolume.PuncturedPlane) (B : Matrix.SpecialLinearGroup (Fin 2) ℤ) =>\n  (∀ (x y : StableKnotVolume.PuncturedPlane) (n : Fin 2 → ℤ),\n      (∀ (i : Fin 2), ↑y i = ↑x i + 2 * ↑(n i)) →\n        ∀ (i : Fin 2), ↑(F y) i = ↑(F x) i + 2 * ∑ j : Fin 2, ↑(↑B i j) * ↑(n j)) ∧\n    ∀ (x y : StableKnotVolume.PuncturedPlane), (∀ (i : Fin 2), ↑y i = -↑x i) → ∀ (i : Fin 2), ↑(F y) i = -↑(F x) i",
+      "value_typed": "fun (F : StableKnotVolume.PuncturedPlane → StableKnotVolume.PuncturedPlane) (B : Matrix.SpecialLinearGroup (Fin 2) ℤ) =>\n  (∀ (x y : StableKnotVolume.PuncturedPlane) (n : Fin 2 → ℤ),\n      (∀ (i : Fin 2), (↑y : Fin 2 → ℝ) i = (↑x : Fin 2 → ℝ) i + 2 * (↑(n i) : ℝ)) →\n        ∀ (i : Fin 2),\n          (↑(F y) : Fin 2 → ℝ) i =\n            (↑(F x) : Fin 2 → ℝ) i + 2 * ∑ j : Fin 2, (↑((↑B : Matrix (Fin 2) (Fin 2) ℤ) i j) : ℝ) * (↑(n j) : ℝ)) ∧\n    ∀ (x y : StableKnotVolume.PuncturedPlane),\n      (∀ (i : Fin 2), (↑y : Fin 2 → ℝ) i = -(↑x : Fin 2 → ℝ) i) →\n        ∀ (i : Fin 2), (↑(F y) : Fin 2 → ℝ) i = -(↑(F x) : Fin 2 → ℝ) i"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.IsTubular",
+      "type": "{N : Type} → [TopologicalSpace N] → Set N → (k : ℕ) → (Fin k → ↑(Metric.ball 0 1) × Circle → N) → Prop",
+      "type_typed": "{N : Type} → [TopologicalSpace N] → Set N → (k : ℕ) → (Fin k → (↑(Metric.ball 0 1) : Type) × Circle → N) → Prop",
+      "value": "fun {N : Type} [TopologicalSpace N] (C : Set N) (k : ℕ) (h : Fin k → ↑(Metric.ball 0 1) × Circle → N) =>\n  1 ≤ k ∧\n    (∀ (i : Fin k), Topology.IsOpenEmbedding (h i)) ∧\n      (∀ (i j : Fin k), i ≠ j → Disjoint (Set.range (h i)) (Set.range (h j))) ∧\n        C = {x : N | ∃ (i : Fin k) (p : ↑(Metric.ball 0 1) × Circle), ↑p.1 = 0 ∧ h i p = x}",
+      "value_typed": "fun {N : Type} [TopologicalSpace N] (C : Set N) (k : ℕ) (h : Fin k → (↑(Metric.ball 0 1) : Type) × Circle → N) =>\n  1 ≤ k ∧\n    (∀ (i : Fin k), Topology.IsOpenEmbedding (h i)) ∧\n      (∀ (i j : Fin k), i ≠ j → Disjoint (Set.range (h i)) (Set.range (h j))) ∧\n        C = {x : N | ∃ (i : Fin k) (p : (↑(Metric.ball 0 1) : Type) × Circle), (↑p.1 : ℂ) = 0 ∧ h i p = x}"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.MappingTorus",
+      "type": "Matrix.SpecialLinearGroup (Fin 2) ℤ → Type",
+      "value": "fun (A : Matrix.SpecialLinearGroup (Fin 2) ℤ) => Quot (StableKnotVolume.torusGlue A)"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.MilnorIdealVolume",
+      "type": "Prop",
+      "value": "∀ (α β γ : ℝ),\n  0 < α →\n    0 < β →\n      0 < γ →\n        α + β + γ = Real.pi →\n          StableKnotVolume.hypVol (StableKnotVolume.idealTet β γ) =\n            ENNReal.ofReal (StableKnotVolume.lob α + StableKnotVolume.lob β + StableKnotVolume.lob γ)",
+      "value_typed": "∀ (α β γ : ℝ),\n  0 < α →\n    0 < β →\n      0 < γ →\n        α + β + γ = Real.pi →\n          (StableKnotVolume.hypVol : Set StableKnotVolume.H3 → ENNReal) (StableKnotVolume.idealTet β γ) =\n            ENNReal.ofReal (StableKnotVolume.lob α + StableKnotVolume.lob β + StableKnotVolume.lob γ)"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.MostowPrasadRigidity",
+      "type": "Prop",
+      "value": "∀ (Γ₁ Γ₂ : Subgroup (Equiv.Perm StableKnotVolume.H3)),\n  StableKnotVolume.IsHyperbolicGroup Γ₁ →\n    StableKnotVolume.IsHyperbolicGroup Γ₂ →\n      (∃ (v : ℝ), StableKnotVolume.HasCovolume Γ₁ v) →\n        (∃ (v : ℝ), StableKnotVolume.HasCovolume Γ₂ v) →\n          Nonempty\n              (MulAction.orbitRel.Quotient (↥Γ₁) StableKnotVolume.H3 ≃ₜ\n                MulAction.orbitRel.Quotient (↥Γ₂) StableKnotVolume.H3) →\n            ∃ (g : Equiv.Perm StableKnotVolume.H3),\n              StableKnotVolume.IsHypIsometry g ∧ ∀ (γ : Equiv.Perm StableKnotVolume.H3), γ ∈ Γ₁ ↔ g * γ * g⁻¹ ∈ Γ₂"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "StableKnotVolume.PuncturedPlane",
+      "type": "Type",
+      "value": "{ x : Fin 2 → ℝ // ¬∃ (n : Fin 2 → ℤ), ∀ (i : Fin 2), x i = ↑(n i) }",
+      "value_typed": "{ x : Fin 2 → ℝ // ¬∃ (n : Fin 2 → ℤ), ∀ (i : Fin 2), x i = (↑(n i) : ℝ) }"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.PuncturedTorus",
+      "type": "Type",
+      "value": "{ x : Fin 2 → UnitAddCircle // x ≠ 0 }"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.S3",
+      "type": "Type",
+      "value": "{ p : ℂ × ℂ // ‖p.1‖ ^ 2 + ‖p.2‖ ^ 2 = 1 }"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.ThurstonVolumeDecrease",
+      "type": "Prop",
+      "value": "∀ (N : Type) [inst : TopologicalSpace N] [T2Space N] (C : Set N) (k : ℕ) (h : Fin k → ↑(Metric.ball 0 1) × Circle → N),\n  StableKnotVolume.IsTubular C k h →\n    ∀ (v w : ℝ), StableKnotVolume.HasHypVolume N v → StableKnotVolume.HasHypVolume { x : N // x ∉ C } w → v < w",
+      "value_typed": "∀ (N : Type) [inst : TopologicalSpace N] [T2Space N] (C : Set N) (k : ℕ)\n  (h : Fin k → (↑(Metric.ball 0 1) : Type) × Circle → N),\n  StableKnotVolume.IsTubular C k h →\n    ∀ (v w : ℝ), StableKnotVolume.HasHypVolume N v → StableKnotVolume.HasHypVolume { x : N // x ∉ C } w → v < w"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.alexanderMatrix",
+      "type": "{n : ℕ} →\n  (w : StableKnotVolume.BraidWord n) →\n    Matrix (Fin (List.length w + 1) × Fin n) (Fin (List.length w + 1) × Fin n) (Polynomial ℤ)",
+      "value": "fun {n : ℕ} (w : StableKnotVolume.BraidWord n) (r c : Fin (List.length w + 1) × Fin n) =>\n  have k := ↑r.1;\n  have j := ↑r.2;\n  match w[k]? with\n  | none => StableKnotVolume.segment w c k j - StableKnotVolume.segment w c 0 j\n  | some (i, true) =>\n    if j = ↑i then\n      (1 - Polynomial.X) * StableKnotVolume.segment w c k ↑i + Polynomial.X * StableKnotVolume.segment w c k (↑i + 1) -\n        StableKnotVolume.segment w c (k + 1) ↑i\n    else\n      if j = ↑i + 1 then StableKnotVolume.segment w c (k + 1) (↑i + 1) - StableKnotVolume.segment w c k ↑i\n      else StableKnotVolume.segment w c (k + 1) j - StableKnotVolume.segment w c k j\n  | some (i, false) =>\n    if j = ↑i then StableKnotVolume.segment w c (k + 1) ↑i - StableKnotVolume.segment w c k (↑i + 1)\n    else\n      if j = ↑i + 1 then\n        (1 - Polynomial.X) * StableKnotVolume.segment w c k (↑i + 1) +\n            Polynomial.X * StableKnotVolume.segment w c (k + 1) (↑i + 1) -\n          StableKnotVolume.segment w c k ↑i\n      else StableKnotVolume.segment w c (k + 1) j - StableKnotVolume.segment w c k j",
+      "value_typed": "fun {n : ℕ} (w : StableKnotVolume.BraidWord n) (r c : Fin (List.length w + 1) × Fin n) =>\n  have k := (↑r.1 : ℕ);\n  have j := (↑r.2 : ℕ);\n  match w[k]? with\n  | none => StableKnotVolume.segment w c k j - StableKnotVolume.segment w c 0 j\n  | some (i, true) =>\n    if j = (↑i : ℕ) then\n      (1 - Polynomial.X) * StableKnotVolume.segment w c k (↑i : ℕ) +\n          Polynomial.X * StableKnotVolume.segment w c k ((↑i : ℕ) + 1) -\n        StableKnotVolume.segment w c (k + 1) (↑i : ℕ)\n    else\n      if j = (↑i : ℕ) + 1 then\n        StableKnotVolume.segment w c (k + 1) ((↑i : ℕ) + 1) - StableKnotVolume.segment w c k (↑i : ℕ)\n      else StableKnotVolume.segment w c (k + 1) j - StableKnotVolume.segment w c k j\n  | some (i, false) =>\n    if j = (↑i : ℕ) then StableKnotVolume.segment w c (k + 1) (↑i : ℕ) - StableKnotVolume.segment w c k ((↑i : ℕ) + 1)\n    else\n      if j = (↑i : ℕ) + 1 then\n        (1 - Polynomial.X) * StableKnotVolume.segment w c k ((↑i : ℕ) + 1) +\n            Polynomial.X * StableKnotVolume.segment w c (k + 1) ((↑i : ℕ) + 1) -\n          StableKnotVolume.segment w c k (↑i : ℕ)\n      else StableKnotVolume.segment w c (k + 1) j - StableKnotVolume.segment w c k j"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.alexanderPoly",
+      "type": "{n : ℕ} → StableKnotVolume.BraidWord n → Polynomial ℤ",
+      "value": "fun {n : ℕ} (w : StableKnotVolume.BraidWord n) =>\n  ((StableKnotVolume.alexanderMatrix w).submatrix\n      (fun (x : { x : Fin (List.length w + 1) × Fin n // ¬(↑x.1 = 0 ∧ ↑x.2 = 0) }) => ↑x)\n      fun (x : { x : Fin (List.length w + 1) × Fin n // ¬(↑x.1 = 0 ∧ ↑x.2 = 0) }) => ↑x).det",
+      "value_typed": "fun {n : ℕ} (w : StableKnotVolume.BraidWord n) =>\n  ((StableKnotVolume.alexanderMatrix w).submatrix\n      (fun (x : { x : Fin (List.length w + 1) × Fin n // ¬((↑x.1 : ℕ) = 0 ∧ (↑x.2 : ℕ) = 0) }) =>\n        (↑x : Fin (List.length w + 1) × Fin n))\n      fun (x : { x : Fin (List.length w + 1) × Fin n // ¬((↑x.1 : ℕ) = 0 ∧ (↑x.2 : ℕ) = 0) }) =>\n      (↑x : Fin (List.length w + 1) × Fin n)).det"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.altBraid",
+      "type": "{k : ℕ} → (Fin k → ℕ) → (Fin k → ℕ) → StableKnotVolume.BraidGroup 3",
+      "value": "fun {k : ℕ} (p q : Fin k → ℕ) =>\n  (List.ofFn fun (i : Fin k) => StableKnotVolume.s1 ^ p i * (StableKnotVolume.s2 ^ q i)⁻¹).prod"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.braidAxis",
+      "type": "Set StableKnotVolume.S3",
+      "value": "{p : StableKnotVolume.S3 | (↑p).2 = 0}",
+      "value_typed": "{p : StableKnotVolume.S3 | (↑p : ℂ × ℂ).2 = 0}"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.braidMatrix",
+      "type": "StableKnotVolume.BraidWord 3 → Matrix.SpecialLinearGroup (Fin 2) ℤ",
+      "value": "fun (w : StableKnotVolume.BraidWord 3) =>\n  (List.map\n      (fun (x : Fin (3 - 1) × Bool) =>\n        if x.2 = true then if ↑x.1 = 0 then StableKnotVolume.matR else StableKnotVolume.matL⁻¹\n        else (if ↑x.1 = 0 then StableKnotVolume.matR else StableKnotVolume.matL⁻¹)⁻¹)\n      w).prod",
+      "value_typed": "fun (w : StableKnotVolume.BraidWord 3) =>\n  (List.map\n      (fun (x : Fin (3 - 1) × Bool) =>\n        if x.2 = true then if (↑x.1 : ℕ) = 0 then StableKnotVolume.matR else StableKnotVolume.matL⁻¹\n        else (if (↑x.1 : ℕ) = 0 then StableKnotVolume.matR else StableKnotVolume.matL⁻¹)⁻¹)\n      w).prod"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.braidOf",
+      "type": "{n : ℕ} → StableKnotVolume.BraidWord n → StableKnotVolume.BraidGroup n",
+      "value": "fun {n : ℕ} (w : StableKnotVolume.BraidWord n) =>\n  (List.map (fun (x : Fin (n - 1) × Bool) => if x.2 = true then PresentedGroup.of x.1 else (PresentedGroup.of x.1)⁻¹)\n      w).prod"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.braidRels",
+      "type": "(n : ℕ) → Set (FreeGroup (Fin (n - 1)))",
+      "value": "fun (n : ℕ) =>\n  {r : FreeGroup (Fin (n - 1)) |\n    (∃ (i : Fin (n - 1)) (j : Fin (n - 1)),\n        ↑i + 1 = ↑j ∧\n          r = FreeGroup.of i * FreeGroup.of j * FreeGroup.of i * (FreeGroup.of j * FreeGroup.of i * FreeGroup.of j)⁻¹) ∨\n      ∃ (i : Fin (n - 1)) (j : Fin (n - 1)),\n        ↑i + 2 ≤ ↑j ∧ r = FreeGroup.of i * FreeGroup.of j * (FreeGroup.of j * FreeGroup.of i)⁻¹}",
+      "value_typed": "fun (n : ℕ) =>\n  {r : FreeGroup (Fin (n - 1)) |\n    (∃ (i : Fin (n - 1)) (j : Fin (n - 1)),\n        (↑i : ℕ) + 1 = (↑j : ℕ) ∧\n          r = FreeGroup.of i * FreeGroup.of j * FreeGroup.of i * (FreeGroup.of j * FreeGroup.of i * FreeGroup.of j)⁻¹) ∨\n      ∃ (i : Fin (n - 1)) (j : Fin (n - 1)),\n        (↑i : ℕ) + 2 ≤ (↑j : ℕ) ∧ r = FreeGroup.of i * FreeGroup.of j * (FreeGroup.of j * FreeGroup.of i)⁻¹}"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.c0",
+      "type": "ℝ",
+      "value": "StableKnotVolume.vTet / Real.log Real.goldenRatio"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.closedBraid",
+      "type": "{n : ℕ} → StableKnotVolume.BraidWord n → Set StableKnotVolume.S3",
+      "value": "fun {n : ℕ} (w : StableKnotVolume.BraidWord n) =>\n  {p : StableKnotVolume.S3 |\n    ∃ t ∈ Set.Icc 0 1,\n      ∃ ζ ∈ StableKnotVolume.strandPoints w t,\n        ∃ (r : ℝ), 0 < r ∧ (↑p).1 = ↑r * ζ ∧ (↑p).2 = ↑r * Complex.exp (↑(2 * Real.pi * t) * Complex.I)}",
+      "value_typed": "fun {n : ℕ} (w : StableKnotVolume.BraidWord n) =>\n  {p : StableKnotVolume.S3 |\n    ∃ t ∈ Set.Icc 0 1,\n      ∃ ζ ∈ StableKnotVolume.strandPoints w t,\n        ∃ (r : ℝ),\n          0 < r ∧\n            (↑p : ℂ × ℂ).1 = (↑r : ℂ) * ζ ∧\n              (↑p : ℂ × ℂ).2 = (↑r : ℂ) * Complex.exp ((↑(2 * Real.pi * t) : ℂ) * Complex.I)}"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.fibre",
+      "type": "(A : Matrix.SpecialLinearGroup (Fin 2) ℤ) → ↑unitInterval → Set (StableKnotVolume.MappingTorus A)",
+      "type_typed": "(A : Matrix.SpecialLinearGroup (Fin 2) ℤ) → (↑unitInterval : Type) → Set (StableKnotVolume.MappingTorus A)",
+      "value": "fun (A : Matrix.SpecialLinearGroup (Fin 2) ℤ) (t : ↑unitInterval) =>\n  {m : StableKnotVolume.MappingTorus A |\n    ∃ (x : StableKnotVolume.PuncturedTorus), m = Quot.mk (StableKnotVolume.torusGlue A) (x, t)}",
+      "value_typed": "fun (A : Matrix.SpecialLinearGroup (Fin 2) ℤ) (t : (↑unitInterval : Type)) =>\n  {m : StableKnotVolume.MappingTorus A |\n    ∃ (x : StableKnotVolume.PuncturedTorus), m = Quot.mk (StableKnotVolume.torusGlue A) (x, t)}"
+    },
+    {
+      "equations": [
+        {
+          "name": "StableKnotVolume.fiveWord.eq_1",
+          "statement": "∀ (N : ℕ), StableKnotVolume.fiveWord N = (List.replicate N ((List.replicate 4 [(1, true), (2, true), (1, true)]).flatten ++ [(0, false), (3, false)])).flatten"
+        }
+      ],
+      "kind": "def",
+      "name": "StableKnotVolume.fiveWord",
+      "type": "ℕ → StableKnotVolume.BraidWord 5",
+      "value": "fun (N : ℕ) =>\n  (List.replicate N ((List.replicate 4 [(1, true), (2, true), (1, true)]).flatten ++ [(0, false), (3, false)])).flatten"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.fullTwist",
+      "type": "StableKnotVolume.BraidGroup 3",
+      "value": "(StableKnotVolume.s1 * StableKnotVolume.s2) ^ 3"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.hypDist",
+      "type": "StableKnotVolume.H3 → StableKnotVolume.H3 → ℝ",
+      "value": "fun (p q : StableKnotVolume.H3) =>\n  Real.arcosh (1 + (‖(↑p).1 - (↑q).1‖ ^ 2 + ((↑p).2 - (↑q).2) ^ 2) / (2 * (↑p).2 * (↑q).2))",
+      "value_typed": "fun (p q : StableKnotVolume.H3) =>\n  Real.arcosh\n    (1 +\n      (‖(↑p : ℂ × ℝ).1 - (↑q : ℂ × ℝ).1‖ ^ 2 + ((↑p : ℂ × ℝ).2 - (↑q : ℂ × ℝ).2) ^ 2) /\n        (2 * (↑p : ℂ × ℝ).2 * (↑q : ℂ × ℝ).2))"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.hypVol",
+      "type": "MeasureTheory.Measure StableKnotVolume.H3",
+      "value": "(MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume).withDensity fun (p : { p : ℂ × ℝ // 0 < p.2 }) =>\n  ENNReal.ofReal (1 / (↑p).2 ^ 3)",
+      "value_typed": "(MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume).withDensity fun (p : { p : ℂ × ℝ // 0 < p.2 }) =>\n  ENNReal.ofReal (1 / (↑p : ℂ × ℝ).2 ^ 3)"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.idealTet",
+      "type": "ℝ → ℝ → Set StableKnotVolume.H3",
+      "value": "fun (β γ : ℝ) =>\n  {p : StableKnotVolume.H3 |\n    (↑p).1 ∈ (convexHull ℝ) {1, Complex.exp (↑(2 * γ) * Complex.I), Complex.exp (↑(-2 * β) * Complex.I)} ∧\n      1 ≤ ‖(↑p).1‖ ^ 2 + (↑p).2 ^ 2}",
+      "value_typed": "fun (β γ : ℝ) =>\n  {p : StableKnotVolume.H3 |\n    (↑p : ℂ × ℝ).1 ∈\n        (convexHull ℝ : Set ℂ → Set ℂ)\n          {1, Complex.exp ((↑(2 * γ) : ℂ) * Complex.I), Complex.exp ((↑(-2 * β) : ℂ) * Complex.I)} ∧\n      1 ≤ ‖(↑p : ℂ × ℝ).1‖ ^ 2 + (↑p : ℂ × ℝ).2 ^ 2}"
+    },
+    {
+      "equations": [
+        {
+          "name": "StableKnotVolume.layerAngle.eq_1",
+          "statement": "∀ (P : Matrix.SpecialLinearGroup (Fin 2) ℤ) (right : Bool) (θ : Fin 3 → ℝ) (s : Fin 2 → ℤ), StableKnotVolume.layerAngle P right θ s = if right = true then 2 * θ 0 * (fun (x : Fin 2 → ℤ) => if s = (↑P : Matrix (Fin 2) (Fin 2) ℤ).mulVec x ∨ s = -(↑P : Matrix (Fin 2) (Fin 2) ℤ).mulVec x then 1 else 0) ![1, 0] + 2 * θ 1 * (fun (x : Fin 2 → ℤ) => if s = (↑P : Matrix (Fin 2) (Fin 2) ℤ).mulVec x ∨ s = -(↑P : Matrix (Fin 2) (Fin 2) ℤ).mulVec x then 1 else 0) ![1, 1] + θ 2 * ((fun (x : Fin 2 → ℤ) => if s = (↑P : Matrix (Fin 2) (Fin 2) ℤ).mulVec x ∨ s = -(↑P : Matrix (Fin 2) (Fin 2) ℤ).mulVec x then 1 else 0) ![0, 1] + (fun (x : Fin 2 → ℤ) => if s = (↑P : Matrix (Fin 2) (Fin 2) ℤ).mulVec x ∨ s = -(↑P : Matrix (Fin 2) (Fin 2) ℤ).mulVec x then 1 else 0) ![2, 1]) else 2 * θ 0 * (fun (x : Fin 2 → ℤ) => if s = (↑P : Matrix (Fin 2) (Fin 2) ℤ).mulVec x ∨ s = -(↑P : Matrix (Fin 2) (Fin 2) ℤ).mulVec x then 1 else 0) ![0, 1] + 2 * θ 1 * (fun (x : Fin 2 → ℤ) => if s = (↑P : Matrix (Fin 2) (Fin 2) ℤ).mulVec x ∨ s = -(↑P : Matrix (Fin 2) (Fin 2) ℤ).mulVec x then 1 else 0) ![1, 1] + θ 2 * ((fun (x : Fin 2 → ℤ) => if s = (↑P : Matrix (Fin 2) (Fin 2) ℤ).mulVec x ∨ s = -(↑P : Matrix (Fin 2) (Fin 2) ℤ).mulVec x then 1 else 0) ![1, 0] + (fun (x : Fin 2 → ℤ) => if s = (↑P : Matrix (Fin 2) (Fin 2) ℤ).mulVec x ∨ s = -(↑P : Matrix (Fin 2) (Fin 2) ℤ).mulVec x then 1 else 0) ![1, 2])"
+        }
+      ],
+      "kind": "def",
+      "name": "StableKnotVolume.layerAngle",
+      "type": "Matrix.SpecialLinearGroup (Fin 2) ℤ → Bool → (Fin 3 → ℝ) → (Fin 2 → ℤ) → ℝ",
+      "value": "fun (P : Matrix.SpecialLinearGroup (Fin 2) ℤ) (right : Bool) (θ : Fin 3 → ℝ) (s : Fin 2 → ℤ) =>\n  have hit := fun (x : Fin 2 → ℤ) => if s = (↑P).mulVec x ∨ s = -(↑P).mulVec x then 1 else 0;\n  if right = true then 2 * θ 0 * hit ![1, 0] + 2 * θ 1 * hit ![1, 1] + θ 2 * (hit ![0, 1] + hit ![2, 1])\n  else 2 * θ 0 * hit ![0, 1] + 2 * θ 1 * hit ![1, 1] + θ 2 * (hit ![1, 0] + hit ![1, 2])",
+      "value_typed": "fun (P : Matrix.SpecialLinearGroup (Fin 2) ℤ) (right : Bool) (θ : Fin 3 → ℝ) (s : Fin 2 → ℤ) =>\n  have hit := fun (x : Fin 2 → ℤ) =>\n    if s = (↑P : Matrix (Fin 2) (Fin 2) ℤ).mulVec x ∨ s = -(↑P : Matrix (Fin 2) (Fin 2) ℤ).mulVec x then 1 else 0;\n  if right = true then 2 * θ 0 * hit ![1, 0] + 2 * θ 1 * hit ![1, 1] + θ 2 * (hit ![0, 1] + hit ![2, 1])\n  else 2 * θ 0 * hit ![0, 1] + 2 * θ 1 * hit ![1, 1] + θ 2 * (hit ![1, 0] + hit ![1, 2])"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.linkDet",
+      "type": "{n : ℕ} → StableKnotVolume.BraidWord n → ℕ",
+      "value": "fun {n : ℕ} (w : StableKnotVolume.BraidWord n) => (Polynomial.eval (-1) (StableKnotVolume.alexanderPoly w)).natAbs"
+    },
+    {
+      "equations": [
+        {
+          "name": "StableKnotVolume.lob.eq_1",
+          "statement": "∀ (x : ℝ), StableKnotVolume.lob x = -∫ (t : ℝ) in 0..x, Real.log |2 * Real.sin t|"
+        }
+      ],
+      "kind": "def",
+      "name": "StableKnotVolume.lob",
+      "type": "ℝ → ℝ",
+      "value": "fun (x : ℝ) => -∫ (t : ℝ) in 0..x, Real.log |2 * Real.sin t|"
+    },
+    {
+      "equations": [
+        {
+          "name": "StableKnotVolume.matL.eq_1",
+          "statement": "StableKnotVolume.matL = ⟨!![1, 0; 1, 1], StableKnotVolume.matL._proof_1⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "StableKnotVolume.matL",
+      "type": "Matrix.SpecialLinearGroup (Fin 2) ℤ",
+      "value": "⟨!![1, 0; 1, 1], StableKnotVolume.matL._proof_1⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "StableKnotVolume.matR.eq_1",
+          "statement": "StableKnotVolume.matR = ⟨!![1, 1; 0, 1], StableKnotVolume.matR._proof_1⟩"
+        }
+      ],
+      "kind": "def",
+      "name": "StableKnotVolume.matR",
+      "type": "Matrix.SpecialLinearGroup (Fin 2) ℤ",
+      "value": "⟨!![1, 1; 0, 1], StableKnotVolume.matR._proof_1⟩"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.s1",
+      "type": "StableKnotVolume.BraidGroup 3",
+      "value": "PresentedGroup.of ⟨0, Nat.zero_lt_two⟩"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.s2",
+      "type": "StableKnotVolume.BraidGroup 3",
+      "value": "PresentedGroup.of ⟨1, Nat.one_lt_two⟩"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.segment",
+      "type": "{n : ℕ} → (w : StableKnotVolume.BraidWord n) → Fin (List.length w + 1) × Fin n → ℕ → ℕ → Polynomial ℤ",
+      "value": "fun {n : ℕ} (w : StableKnotVolume.BraidWord n) (c : Fin (List.length w + 1) × Fin n) (k j : ℕ) =>\n  if ↑c.1 = k ∧ ↑c.2 = j then 1 else 0",
+      "value_typed": "fun {n : ℕ} (w : StableKnotVolume.BraidWord n) (c : Fin (List.length w + 1) × Fin n) (k j : ℕ) =>\n  if (↑c.1 : ℕ) = k ∧ (↑c.2 : ℕ) = j then 1 else 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℂ",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "StableKnotVolume.strandPoints",
+      "type": "{n : ℕ} → StableKnotVolume.BraidWord n → ℝ → Set ℂ",
+      "value": "fun {n : ℕ} (w : StableKnotVolume.BraidWord n) (t : ℝ) =>\n  {ζ : ℂ |\n    match w[⌊t * ↑(List.length w)⌋₊]? with\n    | none => ∃ (j : Fin n), ζ = ↑↑j\n    | some (i, ε) =>\n      (∃ (j : Fin n), ↑j ≠ ↑i ∧ ↑j ≠ ↑i + 1 ∧ ζ = ↑↑j) ∨\n        ∃ (δ : ℂ),\n          (δ = 1 / 2 ∨ δ = -1 / 2) ∧\n            ζ =\n              ↑↑i + 1 / 2 +\n                δ *\n                  Complex.exp\n                    (↑((if ε = true then 1 else -1) * Real.pi * (t * ↑(List.length w) - ↑⌊t * ↑(List.length w)⌋₊)) *\n                      Complex.I)}",
+      "value_typed": "fun {n : ℕ} (w : StableKnotVolume.BraidWord n) (t : ℝ) =>\n  {ζ : ℂ |\n    match w[⌊t * (↑(List.length w) : ℝ)⌋₊]? with\n    | none => ∃ (j : Fin n), ζ = (↑(↑j : ℕ) : ℂ)\n    | some (i, ε) =>\n      (∃ (j : Fin n), (↑j : ℕ) ≠ (↑i : ℕ) ∧ (↑j : ℕ) ≠ (↑i : ℕ) + 1 ∧ ζ = (↑(↑j : ℕ) : ℂ)) ∨\n        ∃ (δ : ℂ),\n          (δ = 1 / 2 ∨ δ = -1 / 2) ∧\n            ζ =\n              (↑(↑i : ℕ) : ℂ) + 1 / 2 +\n                δ *\n                  Complex.exp\n                    ((↑((if ε = true then 1 else -1) * Real.pi *\n                            (t * (↑(List.length w) : ℝ) - (↑⌊t * (↑(List.length w) : ℝ)⌋₊ : ℝ))) :\n                        ℂ) *\n                      Complex.I)}"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "StableKnotVolume.stretch",
+      "type": "Matrix.SpecialLinearGroup (Fin 2) ℤ → ℝ",
+      "value": "fun (A : Matrix.SpecialLinearGroup (Fin 2) ℤ) =>\n  sSup {r : ℝ | ∃ (μ : ℝ) (x : Fin 2 → ℝ), x ≠ 0 ∧ ((↑A).map Int.cast).mulVec x = μ • x ∧ r = |μ|}",
+      "value_typed": "fun (A : Matrix.SpecialLinearGroup (Fin 2) ℤ) =>\n  sSup\n    {r : ℝ |\n      ∃ (μ : ℝ) (x : Fin 2 → ℝ), x ≠ 0 ∧ ((↑A : Matrix (Fin 2) (Fin 2) ℤ).map Int.cast).mulVec x = μ • x ∧ r = |μ|}"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.threeWord",
+      "type": "ℕ → StableKnotVolume.BraidWord 3",
+      "value": "fun (N : ℕ) =>\n  (List.replicate N (List.replicate 8 (⟨0, Nat.zero_lt_two⟩, true) ++ [(⟨1, Nat.one_lt_two⟩, false)])).flatten"
+    },
+    {
+      "equations": [
+        {
+          "name": "StableKnotVolume.torusGlue.eq_1",
+          "statement": "∀ (A : Matrix.SpecialLinearGroup (Fin 2) ℤ) (p q : StableKnotVolume.PuncturedTorus × (↑unitInterval : Type)), StableKnotVolume.torusGlue A p q = (p.2 = 1 ∧ q.2 = 0 ∧ ∀ (i : Fin 2), (↑q.1 : Fin 2 → UnitAddCircle) i = ∑ j : Fin 2, (↑A : Matrix (Fin 2) (Fin 2) ℤ) i j • (↑p.1 : Fin 2 → UnitAddCircle) j)"
+        }
+      ],
+      "kind": "def",
+      "name": "StableKnotVolume.torusGlue",
+      "type": "Matrix.SpecialLinearGroup (Fin 2) ℤ →\n  StableKnotVolume.PuncturedTorus × ↑unitInterval → StableKnotVolume.PuncturedTorus × ↑unitInterval → Prop",
+      "type_typed": "Matrix.SpecialLinearGroup (Fin 2) ℤ →\n  StableKnotVolume.PuncturedTorus × (↑unitInterval : Type) →\n    StableKnotVolume.PuncturedTorus × (↑unitInterval : Type) → Prop",
+      "value": "fun (A : Matrix.SpecialLinearGroup (Fin 2) ℤ) (p q : StableKnotVolume.PuncturedTorus × ↑unitInterval) =>\n  p.2 = 1 ∧ q.2 = 0 ∧ ∀ (i : Fin 2), ↑q.1 i = ∑ j : Fin 2, ↑A i j • ↑p.1 j",
+      "value_typed": "fun (A : Matrix.SpecialLinearGroup (Fin 2) ℤ) (p q : StableKnotVolume.PuncturedTorus × (↑unitInterval : Type)) =>\n  p.2 = 1 ∧\n    q.2 = 0 ∧\n      ∀ (i : Fin 2),\n        (↑q.1 : Fin 2 → UnitAddCircle) i =\n          ∑ j : Fin 2, (↑A : Matrix (Fin 2) (Fin 2) ℤ) i j • (↑p.1 : Fin 2 → UnitAddCircle) j"
+    },
+    {
+      "equations": [
+        {
+          "name": "StableKnotVolume.vOct.eq_1",
+          "statement": "StableKnotVolume.vOct = -8 * ∫ (t : ℝ) in 0..Real.pi / 4, Real.log (2 * Real.sin t)"
+        }
+      ],
+      "kind": "def",
+      "name": "StableKnotVolume.vOct",
+      "type": "ℝ",
+      "value": "-8 * ∫ (t : ℝ) in 0..Real.pi / 4, Real.log (2 * Real.sin t)"
+    },
+    {
+      "equations": [
+        {
+          "name": "StableKnotVolume.vTet.eq_1",
+          "statement": "StableKnotVolume.vTet = -3 * ∫ (t : ℝ) in 0..Real.pi / 3, Real.log (2 * Real.sin t)"
+        }
+      ],
+      "kind": "def",
+      "name": "StableKnotVolume.vTet",
+      "type": "ℝ",
+      "value": "-3 * ∫ (t : ℝ) in 0..Real.pi / 3, Real.log (2 * Real.sin t)"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.vol",
+      "type": "(X : Type) → [TopologicalSpace X] → ℝ",
+      "value": "fun (X : Type) [TopologicalSpace X] => sInf {v : ℝ | StableKnotVolume.HasHypVolume X v}"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.weave",
+      "type": "ℕ → StableKnotVolume.BraidWord 3",
+      "value": "fun (n : ℕ) => (List.replicate n [(⟨0, Nat.zero_lt_two⟩, true), (⟨1, Nat.one_lt_two⟩, false)]).flatten"
+    },
+    {
+      "kind": "def",
+      "name": "StableKnotVolume.wordMat",
+      "type": "List Bool → Matrix.SpecialLinearGroup (Fin 2) ℤ",
+      "value": "fun (W : List Bool) =>\n  (List.map (fun (b : Bool) => if b = true then StableKnotVolume.matR else StableKnotVolume.matL) W).prod"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "StableKnotVolume.BraidGroup",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "StableKnotVolume.BraidWord",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "StableKnotVolume.Compl",
+      "details": [
+        "Compl"
+      ],
+      "kind": "shadows_library_name"
+    },
+    {
+      "declaration": "StableKnotVolume.FKPClosedThreeBraid",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "StableKnotVolume.FKPThreeBraidVolume",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "StableKnotVolume.GueritaudTriangulation",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "StableKnotVolume.IsGeneric",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "StableKnotVolume.MostowPrasadRigidity",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Equiv.Perm"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StableKnotVolume.alexanderMatrix",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "StableKnotVolume.alexanderPoly",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "StableKnotVolume.altBraid",
+      "details": [
+        "Inv.inv"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StableKnotVolume.altBraid",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "StableKnotVolume.braidMatrix",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Matrix.SpecialLinearGroup"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StableKnotVolume.braidMatrix",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "StableKnotVolume.braidOf",
+      "details": [
+        "Inv.inv"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StableKnotVolume.braidOf",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "StableKnotVolume.braidRels",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at FreeGroup"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StableKnotVolume.braidRels",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "StableKnotVolume.c0",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StableKnotVolume.c0",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "StableKnotVolume.entropy_volume_and_three_braid_determinant",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Matrix.GeneralLinearGroup"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StableKnotVolume.entropy_volume_and_three_braid_determinant",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "StableKnotVolume.entropy_volume_and_three_braid_determinant",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "StableKnotVolume.fiveWord",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "StableKnotVolume.five_braid_volume_gt",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "StableKnotVolume.fullTwist",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "StableKnotVolume.hypDist",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StableKnotVolume.hypVol",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StableKnotVolume.kin_kojima_takasawa_punctured_disc",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StableKnotVolume.kin_kojima_takasawa_punctured_disc",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "StableKnotVolume.kin_kojima_takasawa_punctured_torus",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StableKnotVolume.kin_kojima_takasawa_punctured_torus",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "StableKnotVolume.lob",
+      "details": [
+        "Real.log",
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "StableKnotVolume.power_braid_volume_gt",
+      "details": [
+        "Inv.inv"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StableKnotVolume.power_braid_volume_gt",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "StableKnotVolume.punctured_torus_bundle_volume_gap",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Matrix.GeneralLinearGroup"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StableKnotVolume.punctured_torus_bundle_volume_gap",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "StableKnotVolume.punctured_torus_bundle_volume_le",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Matrix.GeneralLinearGroup"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StableKnotVolume.punctured_torus_bundle_volume_le",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "StableKnotVolume.s1",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "StableKnotVolume.s2",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "StableKnotVolume.segment",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "StableKnotVolume.segment",
+      "details": [
+        "segment"
+      ],
+      "kind": "shadows_library_name"
+    },
+    {
+      "declaration": "StableKnotVolume.strandPoints",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Complex"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StableKnotVolume.strandPoints",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "StableKnotVolume.stretch",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "StableKnotVolume.threeWord",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "StableKnotVolume.three_braid_volume_lt_two_pi_log_det",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "StableKnotVolume.vOct",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StableKnotVolume.vOct",
+      "details": [
+        "Real.log",
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "StableKnotVolume.vTet",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StableKnotVolume.vTet",
+      "details": [
+        "Real.log",
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "StableKnotVolume.vol",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "StableKnotVolume.weave",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "StableKnotVolume.entropy_volume_and_three_braid_determinant",
+      "statement": "StableKnotVolume.MostowPrasadRigidity → StableKnotVolume.MilnorIdealVolume → StableKnotVolume.GueritaudTriangulation → StableKnotVolume.GueritaudHyperbolicity → StableKnotVolume.FuterVolumeBounds → StableKnotVolume.FKPBraidAndAxis → StableKnotVolume.FKPClosedThreeBraid → StableKnotVolume.FKPThreeBraidVolume → StableKnotVolume.ThurstonVolumeDecrease → StableKnotVolume.FarbMargalitFourPunctures → (1.01494 < StableKnotVolume.vTet ∧ StableKnotVolume.vTet < 1.01495 ∧ 2.109135 < StableKnotVolume.c0 ∧ StableKnotVolume.c0 < 2.10914 ∧ 4.2182 < 2 * StableKnotVolume.c0 ∧ 2 * StableKnotVolume.c0 < 4.2183 ∧ 2 * StableKnotVolume.c0 < 2 * Real.pi) ∧ (∀ (A : Matrix.SpecialLinearGroup (Fin 2) ℤ), 3 ≤ |(↑A).trace| → StableKnotVolume.IsHyperbolic (StableKnotVolume.MappingTorus A) ∧ StableKnotVolume.IsHyperbolic (StableKnotVolume.MappingTorus (-A)) ∧ 1 < StableKnotVolume.stretch A ∧ StableKnotVolume.vol (StableKnotVolume.MappingTorus A) ≤ StableKnotVolume.c0 * Real.log (StableKnotVolume.stretch A) ∧ (StableKnotVolume.vol (StableKnotVolume.MappingTorus A) = StableKnotVolume.c0 * Real.log (StableKnotVolume.stretch A) ↔ ∃ (P : GL (Fin 2) ℤ) (k : ℕ), 1 ≤ k ∧ (↑P * ↑A * ↑P⁻¹ = ↑((StableKnotVolume.matL * StableKnotVolume.matR) ^ k) ∨ ↑P * ↑A * ↑P⁻¹ = -↑((StableKnotVolume.matL * StableKnotVolume.matR) ^ k))) ∧ (StableKnotVolume.vol (StableKnotVolume.MappingTorus A) = StableKnotVolume.c0 * Real.log (StableKnotVolume.stretch A) ↔ ∃ (B : Matrix.SpecialLinearGroup (Fin 2) ℤ) (k : ℕ), (B = A ∨ B = -A) ∧ 1 ≤ k ∧ ∃ (e : StableKnotVolume.MappingTorus B ≃ₜ StableKnotVolume.MappingTorus ((StableKnotVolume.matL * StableKnotVolume.matR) ^ k)), ∀ (t : ↑unitInterval), ⇑e '' StableKnotVolume.fibre B t = StableKnotVolume.fibre ((StableKnotVolume.matL * StableKnotVolume.matR) ^ k) t) ∧ (StableKnotVolume.vol (StableKnotVolume.MappingTorus A) = StableKnotVolume.c0 * Real.log (StableKnotVolume.stretch A) ↔ ∃ (B : Matrix.SpecialLinearGroup (Fin 2) ℤ) (k : ℕ), (B = A ∨ B = -A) ∧ 1 ≤ k ∧ Nonempty (StableKnotVolume.MappingTorus B ≃ₜ StableKnotVolume.MappingTorus ((StableKnotVolume.matL * StableKnotVolume.matR) ^ k)))) ∧ (∀ (w : StableKnotVolume.BraidWord 3), StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid w)) → StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid w)) < 4 * StableKnotVolume.c0 * Real.arsinh (√↑(StableKnotVolume.linkDet w) / 2) ∧ ∀ (m : ℤ) (k : ℕ) (p q : Fin k → ℕ), Odd m → 1 ≤ k → (∀ (i : Fin k), 1 ≤ p i ∧ 1 ≤ q i) → IsConj (StableKnotVolume.braidOf w) (StableKnotVolume.fullTwist ^ m * StableKnotVolume.altBraid p q) → StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid w)) < 4 * StableKnotVolume.c0 * Real.arcosh (√↑(StableKnotVolume.linkDet w) / 2) ∧ 4 * StableKnotVolume.c0 * Real.arcosh (√↑(StableKnotVolume.linkDet w) / 2) < 2 * StableKnotVolume.c0 * Real.log ↑(StableKnotVolume.linkDet w)) ∧ (∀ (c : ℝ), (∀ (w : StableKnotVolume.BraidWord 3), StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid w)) → StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid w)) < 4 * c * Real.arsinh (√↑(StableKnotVolume.linkDet w) / 2)) → StableKnotVolume.c0 ≤ c) ∧ (∀ᶠ (n : ℕ) in Filter.atTop, StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.weave n)))) ∧ Filter.Tendsto (fun (n : ℕ) => StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.weave n))) / Real.log ↑(StableKnotVolume.linkDet (StableKnotVolume.weave n))) (Filter.atTop ⊓ Filter.principal {n : ℕ | StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.weave n)))}) (nhds (2 * StableKnotVolume.c0)) ∧ (∃ (w : ℕ → StableKnotVolume.BraidWord 5), (∀ (N : ℕ), StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid (w N))) ∧ StableKnotVolume.linkDet (w N) = 0) ∧ Filter.Tendsto (fun (N : ℕ) => StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid (w N)))) Filter.atTop Filter.atTop) ∧ ¬∃ (f : ℕ → ℝ), ∀ (w : StableKnotVolume.BraidWord 5), StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid w)) → StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid w)) ≤ f (StableKnotVolume.linkDet w)",
+      "statement_sha256": "b801be32d692b0e21e41e5e9394ccb7fe476d96c0a760a232b8c8ca2b4464796",
+      "statement_typed": "StableKnotVolume.MostowPrasadRigidity → StableKnotVolume.MilnorIdealVolume → StableKnotVolume.GueritaudTriangulation → StableKnotVolume.GueritaudHyperbolicity → StableKnotVolume.FuterVolumeBounds → StableKnotVolume.FKPBraidAndAxis → StableKnotVolume.FKPClosedThreeBraid → StableKnotVolume.FKPThreeBraidVolume → StableKnotVolume.ThurstonVolumeDecrease → StableKnotVolume.FarbMargalitFourPunctures → (1.01494 < StableKnotVolume.vTet ∧ StableKnotVolume.vTet < 1.01495 ∧ 2.109135 < StableKnotVolume.c0 ∧ StableKnotVolume.c0 < 2.10914 ∧ 4.2182 < 2 * StableKnotVolume.c0 ∧ 2 * StableKnotVolume.c0 < 4.2183 ∧ 2 * StableKnotVolume.c0 < 2 * Real.pi) ∧ (∀ (A : Matrix.SpecialLinearGroup (Fin 2) ℤ), 3 ≤ |(↑A : Matrix (Fin 2) (Fin 2) ℤ).trace| → StableKnotVolume.IsHyperbolic (StableKnotVolume.MappingTorus A) ∧ StableKnotVolume.IsHyperbolic (StableKnotVolume.MappingTorus (-A)) ∧ 1 < StableKnotVolume.stretch A ∧ StableKnotVolume.vol (StableKnotVolume.MappingTorus A) ≤ StableKnotVolume.c0 * Real.log (StableKnotVolume.stretch A) ∧ (StableKnotVolume.vol (StableKnotVolume.MappingTorus A) = StableKnotVolume.c0 * Real.log (StableKnotVolume.stretch A) ↔ ∃ (P : GL (Fin 2) ℤ) (k : ℕ), 1 ≤ k ∧ ((↑P : Matrix (Fin 2) (Fin 2) ℤ) * (↑A : Matrix (Fin 2) (Fin 2) ℤ) * (↑P⁻¹ : Matrix (Fin 2) (Fin 2) ℤ) = (↑((StableKnotVolume.matL * StableKnotVolume.matR) ^ k) : Matrix (Fin 2) (Fin 2) ℤ) ∨ (↑P : Matrix (Fin 2) (Fin 2) ℤ) * (↑A : Matrix (Fin 2) (Fin 2) ℤ) * (↑P⁻¹ : Matrix (Fin 2) (Fin 2) ℤ) = -(↑((StableKnotVolume.matL * StableKnotVolume.matR) ^ k) : Matrix (Fin 2) (Fin 2) ℤ))) ∧ (StableKnotVolume.vol (StableKnotVolume.MappingTorus A) = StableKnotVolume.c0 * Real.log (StableKnotVolume.stretch A) ↔ ∃ (B : Matrix.SpecialLinearGroup (Fin 2) ℤ) (k : ℕ), (B = A ∨ B = -A) ∧ 1 ≤ k ∧ ∃ (e : StableKnotVolume.MappingTorus B ≃ₜ StableKnotVolume.MappingTorus ((StableKnotVolume.matL * StableKnotVolume.matR) ^ k)), ∀ (t : (↑unitInterval : Type)), (⇑e : StableKnotVolume.MappingTorus B → StableKnotVolume.MappingTorus ((StableKnotVolume.matL * StableKnotVolume.matR) ^ k)) '' StableKnotVolume.fibre B t = StableKnotVolume.fibre ((StableKnotVolume.matL * StableKnotVolume.matR) ^ k) t) ∧ (StableKnotVolume.vol (StableKnotVolume.MappingTorus A) = StableKnotVolume.c0 * Real.log (StableKnotVolume.stretch A) ↔ ∃ (B : Matrix.SpecialLinearGroup (Fin 2) ℤ) (k : ℕ), (B = A ∨ B = -A) ∧ 1 ≤ k ∧ Nonempty (StableKnotVolume.MappingTorus B ≃ₜ StableKnotVolume.MappingTorus ((StableKnotVolume.matL * StableKnotVolume.matR) ^ k)))) ∧ (∀ (w : StableKnotVolume.BraidWord 3), StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid w)) → StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid w)) < 4 * StableKnotVolume.c0 * Real.arsinh (√(↑(StableKnotVolume.linkDet w) : ℝ) / 2) ∧ ∀ (m : ℤ) (k : ℕ) (p q : Fin k → ℕ), Odd m → 1 ≤ k → (∀ (i : Fin k), 1 ≤ p i ∧ 1 ≤ q i) → IsConj (StableKnotVolume.braidOf w) (StableKnotVolume.fullTwist ^ m * StableKnotVolume.altBraid p q) → StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid w)) < 4 * StableKnotVolume.c0 * Real.arcosh (√(↑(StableKnotVolume.linkDet w) : ℝ) / 2) ∧ 4 * StableKnotVolume.c0 * Real.arcosh (√(↑(StableKnotVolume.linkDet w) : ℝ) / 2) < 2 * StableKnotVolume.c0 * Real.log (↑(StableKnotVolume.linkDet w) : ℝ)) ∧ (∀ (c : ℝ), (∀ (w : StableKnotVolume.BraidWord 3), StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid w)) → StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid w)) < 4 * c * Real.arsinh (√(↑(StableKnotVolume.linkDet w) : ℝ) / 2)) → StableKnotVolume.c0 ≤ c) ∧ (∀ᶠ (n : ℕ) in Filter.atTop, StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.weave n)))) ∧ Filter.Tendsto (fun (n : ℕ) => StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.weave n))) / Real.log (↑(StableKnotVolume.linkDet (StableKnotVolume.weave n)) : ℝ)) (Filter.atTop ⊓ Filter.principal {n : ℕ | StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.weave n)))}) (nhds (2 * StableKnotVolume.c0)) ∧ (∃ (w : ℕ → StableKnotVolume.BraidWord 5), (∀ (N : ℕ), StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid (w N))) ∧ StableKnotVolume.linkDet (w N) = 0) ∧ Filter.Tendsto (fun (N : ℕ) => StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid (w N)))) Filter.atTop Filter.atTop) ∧ ¬∃ (f : ℕ → ℝ), ∀ (w : StableKnotVolume.BraidWord 5), StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid w)) → StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid w)) ≤ f (StableKnotVolume.linkDet w)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "StableKnotVolume.five_braid_volume_gt",
+      "statement": "StableKnotVolume.MostowPrasadRigidity → StableKnotVolume.FKPThreeBraidVolume → ∀ (N : ℕ), 2 ≤ N → StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.threeWord N))) ∧ StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.fiveWord N))) ∧ (∃ (f : StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.fiveWord N)) → StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.threeWord N))), IsCoveringMap f ∧ ∀ (x : StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.threeWord N))), Nat.card ↑(f ⁻¹' {x}) = 2) ∧ StableKnotVolume.linkDet (StableKnotVolume.fiveWord N) = 0 ∧ StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.fiveWord N))) = 2 * StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.threeWord N))) ∧ 8 * ↑N * StableKnotVolume.vTet - 553.2 < StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.fiveWord N)))",
+      "statement_sha256": "29841776f794490de14d0f1016b753f442fd2b72ffbdaf8ecf95e12d13764dda",
+      "statement_typed": "StableKnotVolume.MostowPrasadRigidity → StableKnotVolume.FKPThreeBraidVolume → ∀ (N : ℕ), 2 ≤ N → StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.threeWord N))) ∧ StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.fiveWord N))) ∧ (∃ (f : StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.fiveWord N)) → StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.threeWord N))), IsCoveringMap f ∧ ∀ (x : StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.threeWord N))), Nat.card (↑(f ⁻¹' {x}) : Type) = 2) ∧ StableKnotVolume.linkDet (StableKnotVolume.fiveWord N) = 0 ∧ StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.fiveWord N))) = 2 * StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.threeWord N))) ∧ 8 * (↑N : ℝ) * StableKnotVolume.vTet - 553.2 < StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.fiveWord N)))"
+    },
+    {
+      "name": "StableKnotVolume.kin_kojima_takasawa_punctured_disc",
+      "statement": "StableKnotVolume.MostowPrasadRigidity → StableKnotVolume.MilnorIdealVolume → StableKnotVolume.GueritaudTriangulation → StableKnotVolume.GueritaudHyperbolicity → StableKnotVolume.FuterVolumeBounds → StableKnotVolume.FKPBraidAndAxis → StableKnotVolume.FarbMargalitFourPunctures → IsLeast {r : ℝ | ∃ (w : StableKnotVolume.BraidWord 3), StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid w ∪ StableKnotVolume.braidAxis)) ∧ r = Real.log (StableKnotVolume.stretch (StableKnotVolume.braidMatrix w)) / StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid w ∪ StableKnotVolume.braidAxis))} (Real.log (StableKnotVolume.stretch (StableKnotVolume.braidMatrix (StableKnotVolume.weave 1))) / StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.weave 1) ∪ StableKnotVolume.braidAxis))) ∧ Real.log (StableKnotVolume.stretch (StableKnotVolume.braidMatrix (StableKnotVolume.weave 1))) / StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.weave 1) ∪ StableKnotVolume.braidAxis)) = 1 / (2 * StableKnotVolume.c0)",
+      "statement_sha256": "1fe8a3acf11cb7a13d6e4fedd6d7c49d72c67dd870dafcdb4824089402c86544"
+    },
+    {
+      "name": "StableKnotVolume.kin_kojima_takasawa_punctured_torus",
+      "statement": "StableKnotVolume.MostowPrasadRigidity → StableKnotVolume.MilnorIdealVolume → StableKnotVolume.GueritaudTriangulation → StableKnotVolume.GueritaudHyperbolicity → StableKnotVolume.FuterVolumeBounds → IsLeast {r : ℝ | ∃ (A : Matrix.SpecialLinearGroup (Fin 2) ℤ), 3 ≤ |(↑A).trace| ∧ r = Real.log (StableKnotVolume.stretch A) / StableKnotVolume.vol (StableKnotVolume.MappingTorus A)} (Real.log (StableKnotVolume.stretch (StableKnotVolume.matL * StableKnotVolume.matR)) / StableKnotVolume.vol (StableKnotVolume.MappingTorus (StableKnotVolume.matL * StableKnotVolume.matR))) ∧ Real.log (StableKnotVolume.stretch (StableKnotVolume.matL * StableKnotVolume.matR)) / StableKnotVolume.vol (StableKnotVolume.MappingTorus (StableKnotVolume.matL * StableKnotVolume.matR)) = 1 / StableKnotVolume.c0",
+      "statement_sha256": "b0c01aa22dc3b46023cea0da01532bea41de679a77de1f3c786357ef6f07d32b",
+      "statement_typed": "StableKnotVolume.MostowPrasadRigidity → StableKnotVolume.MilnorIdealVolume → StableKnotVolume.GueritaudTriangulation → StableKnotVolume.GueritaudHyperbolicity → StableKnotVolume.FuterVolumeBounds → IsLeast {r : ℝ | ∃ (A : Matrix.SpecialLinearGroup (Fin 2) ℤ), 3 ≤ |(↑A : Matrix (Fin 2) (Fin 2) ℤ).trace| ∧ r = Real.log (StableKnotVolume.stretch A) / StableKnotVolume.vol (StableKnotVolume.MappingTorus A)} (Real.log (StableKnotVolume.stretch (StableKnotVolume.matL * StableKnotVolume.matR)) / StableKnotVolume.vol (StableKnotVolume.MappingTorus (StableKnotVolume.matL * StableKnotVolume.matR))) ∧ Real.log (StableKnotVolume.stretch (StableKnotVolume.matL * StableKnotVolume.matR)) / StableKnotVolume.vol (StableKnotVolume.MappingTorus (StableKnotVolume.matL * StableKnotVolume.matR)) = 1 / StableKnotVolume.c0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "StableKnotVolume.power_braid_volume_gt",
+      "statement": "StableKnotVolume.MostowPrasadRigidity → StableKnotVolume.FKPThreeBraidVolume → ∀ (a b n : ℕ) (w : StableKnotVolume.BraidWord 3), 1 ≤ a → 1 ≤ b → 2 ≤ n → IsConj (StableKnotVolume.braidOf w) ((StableKnotVolume.s1 ^ a * (StableKnotVolume.s2 ^ b)⁻¹) ^ n) → StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid w)) ∧ 4 * ↑n * StableKnotVolume.vTet - 276.6 < StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid w))",
+      "statement_sha256": "4cfc4ac84191bdff525f7d8e6cdbc05691fe2b96b68dc6246dd66f92a86ab15b",
+      "statement_typed": "StableKnotVolume.MostowPrasadRigidity → StableKnotVolume.FKPThreeBraidVolume → ∀ (a b n : ℕ) (w : StableKnotVolume.BraidWord 3), 1 ≤ a → 1 ≤ b → 2 ≤ n → IsConj (StableKnotVolume.braidOf w) ((StableKnotVolume.s1 ^ a * (StableKnotVolume.s2 ^ b)⁻¹) ^ n) → StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid w)) ∧ 4 * (↑n : ℝ) * StableKnotVolume.vTet - 276.6 < StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid w))"
+    },
+    {
+      "name": "StableKnotVolume.punctured_torus_bundle_volume_gap",
+      "statement": "StableKnotVolume.MostowPrasadRigidity → StableKnotVolume.MilnorIdealVolume → StableKnotVolume.GueritaudTriangulation → StableKnotVolume.GueritaudHyperbolicity → StableKnotVolume.FuterVolumeBounds → ∀ (A : Matrix.SpecialLinearGroup (Fin 2) ℤ), 3 ≤ |(↑A).trace| → (¬∃ (P : GL (Fin 2) ℤ) (k : ℕ), 1 ≤ k ∧ (↑P * ↑A * ↑P⁻¹ = ↑((StableKnotVolume.matL * StableKnotVolume.matR) ^ k) ∨ ↑P * ↑A * ↑P⁻¹ = -↑((StableKnotVolume.matL * StableKnotVolume.matR) ^ k))) → StableKnotVolume.vol (StableKnotVolume.MappingTorus A) ≤ StableKnotVolume.c0 * Real.log (StableKnotVolume.stretch A) - 1 / 100",
+      "statement_sha256": "e220c05f987e1a4f0ce8603f893a8ddd4901358019bc7f233c4f38c63a3e4e21",
+      "statement_typed": "StableKnotVolume.MostowPrasadRigidity → StableKnotVolume.MilnorIdealVolume → StableKnotVolume.GueritaudTriangulation → StableKnotVolume.GueritaudHyperbolicity → StableKnotVolume.FuterVolumeBounds → ∀ (A : Matrix.SpecialLinearGroup (Fin 2) ℤ), 3 ≤ |(↑A : Matrix (Fin 2) (Fin 2) ℤ).trace| → (¬∃ (P : GL (Fin 2) ℤ) (k : ℕ), 1 ≤ k ∧ ((↑P : Matrix (Fin 2) (Fin 2) ℤ) * (↑A : Matrix (Fin 2) (Fin 2) ℤ) * (↑P⁻¹ : Matrix (Fin 2) (Fin 2) ℤ) = (↑((StableKnotVolume.matL * StableKnotVolume.matR) ^ k) : Matrix (Fin 2) (Fin 2) ℤ) ∨ (↑P : Matrix (Fin 2) (Fin 2) ℤ) * (↑A : Matrix (Fin 2) (Fin 2) ℤ) * (↑P⁻¹ : Matrix (Fin 2) (Fin 2) ℤ) = -(↑((StableKnotVolume.matL * StableKnotVolume.matR) ^ k) : Matrix (Fin 2) (Fin 2) ℤ))) → StableKnotVolume.vol (StableKnotVolume.MappingTorus A) ≤ StableKnotVolume.c0 * Real.log (StableKnotVolume.stretch A) - 1 / 100"
+    },
+    {
+      "name": "StableKnotVolume.punctured_torus_bundle_volume_le",
+      "statement": "StableKnotVolume.MostowPrasadRigidity → StableKnotVolume.MilnorIdealVolume → StableKnotVolume.GueritaudTriangulation → StableKnotVolume.GueritaudHyperbolicity → StableKnotVolume.FuterVolumeBounds → ∀ (A : Matrix.SpecialLinearGroup (Fin 2) ℤ), 3 ≤ |(↑A).trace| → StableKnotVolume.IsHyperbolic (StableKnotVolume.MappingTorus A) ∧ StableKnotVolume.IsHyperbolic (StableKnotVolume.MappingTorus (-A)) ∧ 1 < StableKnotVolume.stretch A ∧ StableKnotVolume.vol (StableKnotVolume.MappingTorus A) ≤ StableKnotVolume.c0 * Real.log (StableKnotVolume.stretch A) ∧ (StableKnotVolume.vol (StableKnotVolume.MappingTorus A) = StableKnotVolume.c0 * Real.log (StableKnotVolume.stretch A) ↔ ∃ (P : GL (Fin 2) ℤ) (k : ℕ), 1 ≤ k ∧ (↑P * ↑A * ↑P⁻¹ = ↑((StableKnotVolume.matL * StableKnotVolume.matR) ^ k) ∨ ↑P * ↑A * ↑P⁻¹ = -↑((StableKnotVolume.matL * StableKnotVolume.matR) ^ k))) ∧ (StableKnotVolume.vol (StableKnotVolume.MappingTorus A) = StableKnotVolume.c0 * Real.log (StableKnotVolume.stretch A) ↔ ∃ (B : Matrix.SpecialLinearGroup (Fin 2) ℤ) (k : ℕ), (B = A ∨ B = -A) ∧ 1 ≤ k ∧ ∃ (e : StableKnotVolume.MappingTorus B ≃ₜ StableKnotVolume.MappingTorus ((StableKnotVolume.matL * StableKnotVolume.matR) ^ k)), ∀ (t : ↑unitInterval), ⇑e '' StableKnotVolume.fibre B t = StableKnotVolume.fibre ((StableKnotVolume.matL * StableKnotVolume.matR) ^ k) t) ∧ (StableKnotVolume.vol (StableKnotVolume.MappingTorus A) = StableKnotVolume.c0 * Real.log (StableKnotVolume.stretch A) ↔ ∃ (B : Matrix.SpecialLinearGroup (Fin 2) ℤ) (k : ℕ), (B = A ∨ B = -A) ∧ 1 ≤ k ∧ Nonempty (StableKnotVolume.MappingTorus B ≃ₜ StableKnotVolume.MappingTorus ((StableKnotVolume.matL * StableKnotVolume.matR) ^ k)))",
+      "statement_sha256": "3e21713a82f2732543b813e9b687a04bc7d34a11a07d78f2ca333f57382f108a",
+      "statement_typed": "StableKnotVolume.MostowPrasadRigidity → StableKnotVolume.MilnorIdealVolume → StableKnotVolume.GueritaudTriangulation → StableKnotVolume.GueritaudHyperbolicity → StableKnotVolume.FuterVolumeBounds → ∀ (A : Matrix.SpecialLinearGroup (Fin 2) ℤ), 3 ≤ |(↑A : Matrix (Fin 2) (Fin 2) ℤ).trace| → StableKnotVolume.IsHyperbolic (StableKnotVolume.MappingTorus A) ∧ StableKnotVolume.IsHyperbolic (StableKnotVolume.MappingTorus (-A)) ∧ 1 < StableKnotVolume.stretch A ∧ StableKnotVolume.vol (StableKnotVolume.MappingTorus A) ≤ StableKnotVolume.c0 * Real.log (StableKnotVolume.stretch A) ∧ (StableKnotVolume.vol (StableKnotVolume.MappingTorus A) = StableKnotVolume.c0 * Real.log (StableKnotVolume.stretch A) ↔ ∃ (P : GL (Fin 2) ℤ) (k : ℕ), 1 ≤ k ∧ ((↑P : Matrix (Fin 2) (Fin 2) ℤ) * (↑A : Matrix (Fin 2) (Fin 2) ℤ) * (↑P⁻¹ : Matrix (Fin 2) (Fin 2) ℤ) = (↑((StableKnotVolume.matL * StableKnotVolume.matR) ^ k) : Matrix (Fin 2) (Fin 2) ℤ) ∨ (↑P : Matrix (Fin 2) (Fin 2) ℤ) * (↑A : Matrix (Fin 2) (Fin 2) ℤ) * (↑P⁻¹ : Matrix (Fin 2) (Fin 2) ℤ) = -(↑((StableKnotVolume.matL * StableKnotVolume.matR) ^ k) : Matrix (Fin 2) (Fin 2) ℤ))) ∧ (StableKnotVolume.vol (StableKnotVolume.MappingTorus A) = StableKnotVolume.c0 * Real.log (StableKnotVolume.stretch A) ↔ ∃ (B : Matrix.SpecialLinearGroup (Fin 2) ℤ) (k : ℕ), (B = A ∨ B = -A) ∧ 1 ≤ k ∧ ∃ (e : StableKnotVolume.MappingTorus B ≃ₜ StableKnotVolume.MappingTorus ((StableKnotVolume.matL * StableKnotVolume.matR) ^ k)), ∀ (t : (↑unitInterval : Type)), (⇑e : StableKnotVolume.MappingTorus B → StableKnotVolume.MappingTorus ((StableKnotVolume.matL * StableKnotVolume.matR) ^ k)) '' StableKnotVolume.fibre B t = StableKnotVolume.fibre ((StableKnotVolume.matL * StableKnotVolume.matR) ^ k) t) ∧ (StableKnotVolume.vol (StableKnotVolume.MappingTorus A) = StableKnotVolume.c0 * Real.log (StableKnotVolume.stretch A) ↔ ∃ (B : Matrix.SpecialLinearGroup (Fin 2) ℤ) (k : ℕ), (B = A ∨ B = -A) ∧ 1 ≤ k ∧ Nonempty (StableKnotVolume.MappingTorus B ≃ₜ StableKnotVolume.MappingTorus ((StableKnotVolume.matL * StableKnotVolume.matR) ^ k)))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "StableKnotVolume.three_braid_volume_lt_two_pi_log_det",
+      "statement": "StableKnotVolume.MostowPrasadRigidity → StableKnotVolume.MilnorIdealVolume → StableKnotVolume.GueritaudTriangulation → StableKnotVolume.GueritaudHyperbolicity → StableKnotVolume.FuterVolumeBounds → StableKnotVolume.FKPBraidAndAxis → StableKnotVolume.FKPClosedThreeBraid → StableKnotVolume.ThurstonVolumeDecrease → StableKnotVolume.FarbMargalitFourPunctures → (StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.weave 2))) ∧ StableKnotVolume.linkDet (StableKnotVolume.weave 2) = 5) ∧ ∀ (w : StableKnotVolume.BraidWord 3), StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid w)) → 3 ≤ StableKnotVolume.linkDet w → StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid w)) < 2 * Real.pi * Real.log ↑(StableKnotVolume.linkDet w)",
+      "statement_sha256": "f626aa6d3695e80b2824d792ea1a97dc4d501b2f00574f36e212638fda7ea183",
+      "statement_typed": "StableKnotVolume.MostowPrasadRigidity → StableKnotVolume.MilnorIdealVolume → StableKnotVolume.GueritaudTriangulation → StableKnotVolume.GueritaudHyperbolicity → StableKnotVolume.FuterVolumeBounds → StableKnotVolume.FKPBraidAndAxis → StableKnotVolume.FKPClosedThreeBraid → StableKnotVolume.ThurstonVolumeDecrease → StableKnotVolume.FarbMargalitFourPunctures → (StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid (StableKnotVolume.weave 2))) ∧ StableKnotVolume.linkDet (StableKnotVolume.weave 2) = 5) ∧ ∀ (w : StableKnotVolume.BraidWord 3), StableKnotVolume.IsHyperbolic (StableKnotVolume.Compl (StableKnotVolume.closedBraid w)) → 3 ≤ StableKnotVolume.linkDet w → StableKnotVolume.vol (StableKnotVolume.Compl (StableKnotVolume.closedBraid w)) < 2 * Real.pi * Real.log (↑(StableKnotVolume.linkDet w) : ℝ)"
+    }
+  ]
+}
