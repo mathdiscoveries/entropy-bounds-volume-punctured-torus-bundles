@@ -1,6 +1,6 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that the audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
       "path": "CITATION.cff",
@@ -28,17 +28,17 @@
     },
     {
       "path": "EntropyBoundsVolumePuncturedTorusBundles/receipt.json",
-      "source_sha256": "874e2bf7297540f4dff63652ecd2bb8d0f31e7f9897933acfaeadab732989df1",
-      "source_lines": 10509,
-      "reader_sha256": "fcc1875fcd27612c4e915ca41f8148c976abd815689db3ba2e43c3bec119ba95",
-      "reader_lines": 9778,
+      "source_sha256": "86ded2fc5cd1b90df8ed4c5c721ee62ea90ef123f800411c6679c7eec4f620b8",
+      "source_lines": 10512,
+      "reader_sha256": "3b7c800f024b6a483c3c1b7554f1157174bc226a658ed699e5d497e6bac8aeed",
+      "reader_lines": 9779,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
       "source_sha256": "26053db3ad2ec9249514c1090e1c7c146ef0a0140cd1de16a6af43b8d9f772d5",
       "source_lines": 215,
-      "reader_sha256": "2c0387d560f61337df4e96609c664bd14cbe4d437da903dffdee7f7788dbbe59",
+      "reader_sha256": "4cd079298fb2893136693056882a4e2a34ca8d4d01709d01b640838ae0d397b6",
       "reader_lines": 217,
       "summary": "reader checksum note added"
     },
