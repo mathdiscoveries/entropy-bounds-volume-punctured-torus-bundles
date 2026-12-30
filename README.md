@@ -1,4 +1,4 @@
-# Proof of the Kin-Kojima-Takasawa entropy-volume conjecture for once-punctured torus bundles (Lean 4)
+# Entropy bounds volume of punctured torus bundles (Lean 4)
 
 > **Disclosure:** Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 

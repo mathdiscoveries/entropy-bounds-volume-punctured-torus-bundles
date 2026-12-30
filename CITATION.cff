@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "Proof of the Kin-Kojima-Takasawa entropy-volume conjecture for once-punctured torus bundles"
+title: "Entropy bounds volume of punctured torus bundles"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Proof of the Kin-Kojima-Takasawa entropy-volume conjecture for once-punctured torus bundles"
+  name: "Entropy bounds volume of punctured torus bundles"
   description: "For A in SL(2,ℤ) with |trace A| ≥ 3, the once-punctured torus bundle M_A satisfies vol(M_A) ≤ c₀ log λ(A), where c₀ = v_tet/log((1+√5)/2) and v_tet is the regular ideal tetrahedron volume. Equality holds exactly for GL(2,ℤ) conjugates of ±(LR)ᵏ with k ≥ 1. The minimum of log λ(A)/vol(M_A) is 1/c₀, the first equality of Kin, Kojima and Takasawa’s Conjecture 5.4. For the three-punctured disc, take 3-braids whose closure together with the axis has hyperbolic complement X. The minimum of log λ(B)/vol(X), with λ(B) the stretch factor of the braid matrix B, is 1/(2c₀), attained at s₁ s₂⁻¹. The classical entropy interpretation lies outside Lean. Every hyperbolic closed 3-braid K satisfies vol(K) < 4c₀ arsinh(√(det K)/2) with optimal c₀. Hyperbolic closed 5-braids have unbounded volume even at determinant zero. Lean proves all 8 compared theorems under explicit published hypotheses, five for the torus, seven for the disc and ten in total. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/entropy-bounds-volume-punctured-torus-bundles"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["57K32", "57K10", "57K14", "57K20", "37B40"]
 
 sources:
-  - title: "Proof of the Kin-Kojima-Takasawa entropy-volume conjecture for once-punctured torus bundles"
+  - title: "Entropy bounds volume of punctured torus bundles"
     authors: ["Tyler B. Hughes"]
     id: "https://doi.org/10.5281/zenodo.25713991"
     type: paper
