@@ -3,6 +3,14 @@
   "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
+      "path": ".zenodo.json",
+      "source_sha256": "edf5d43f8a94552a1b56724f008df61036b4ef1983786f2b0abccabc2b8d3e02",
+      "source_lines": 245,
+      "reader_sha256": "04d2e6d7aa169ba7cb41b88c236a3abcf65fa4db17575a1b134329104590f759",
+      "reader_lines": 275,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "CITATION.cff",
       "source_sha256": "bd658ffd86fbe5849699c5b2ce44fe185ff34823fbc1bb7b5e0db5ffbeced90f",
       "source_lines": 10,
@@ -36,17 +44,17 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "48afdcdb99aa5a7a183eb096aa7213547b716167e4830355f65138881b4f7bb3",
+      "source_sha256": "80f0c923175eaa76036994df41c2bbf23d97e7c2fb6dc76211ff9365c4468928",
       "source_lines": 215,
-      "reader_sha256": "d4ba7bc20ba89977058ac9eca77850671612936b76621748d08da02082717322",
+      "reader_sha256": "466ecc972fb1ae7710b7ca5f72a29a9b853ae8027fb73415b6e6f8048c6ba6eb",
       "reader_lines": 217,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "2dfbbfea3176deb2bdb4253e1c4ab34e0ed624cd46fa61811c6d2809cf7133a9",
+      "source_sha256": "cf535ca032d494ed9cb0f82f16027a0bf81ef8e7dd56e30fb7f10398f529936d",
       "source_lines": 452,
-      "reader_sha256": "63619f2e516bcae32e3491d792143d550fd7235db68b1503bebdaa392a0fee83",
+      "reader_sha256": "bc31b294d0c1fc128c0e7fee7bbf1856cf41da2b68bcc2677d095552714d79a9",
       "reader_lines": 452,
       "summary": "standalone reader metadata export"
     },

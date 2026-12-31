@@ -244,6 +244,31 @@
       "identifier": "https://oeis.org/A004146",
       "relation": "references",
       "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2306.10245",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.18776",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.32771",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2612.00365",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1912.13299",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
   "notes": "Generated and checked by AI systems. No human mathematician has yet refereed the proof."

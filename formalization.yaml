@@ -38,7 +38,7 @@ sources:
     location: "Proposition 2.1, Theorem 1.1, Sections 3 and 4, and Theorem B.1 in the appendix by Futer, Geometry & Topology 10 (2006) 1239-1284, arXiv:math/0406242"
     relationship: adapts
     author_endorsement: n/a
-    note: "The written proof of part (A) invokes Guéritaud’s Proposition 2.1 for the positive-word reduction (sources/proof.md, Sections 4 and 8, G1). In Words.lean, exists_isConj_wordMat proves existence directly for trace at least 3 in SL(2, ℤ). The conjugate word in L and R contains both letters. This argument does not require uniqueness. The layered triangulation with its angles, hyperbolicity and Futer’s volume bounds remain three explicit hypotheses. Theorem B.1 also gives sharpness in part (A)."
+    note: "The written proof of part (A) invokes Guéritaud’s Proposition 2.1 for the positive-word reduction (G1 in Sections 4 and 8 of sources/proof.md). In Words.lean, exists_isConj_wordMat proves existence directly for trace at least 3 in SL(2, ℤ). The conjugate word in L and R contains both letters. This argument does not require uniqueness. The layered triangulation with its angles, hyperbolicity and Futer’s volume bounds remain three explicit hypotheses. Theorem B.1 also gives sharpness in part (A)."
   - title: "Cusp areas of Farey manifolds and applications to knot theory"
     authors: ["David Futer", "Efstratia Kalfagianni", "Jessica S. Purcell"]
     id: "https://doi.org/10.1093/imrn/rnq037"
