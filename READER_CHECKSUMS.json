@@ -36,7 +36,7 @@
     },
     {
       "path": "EntropyBoundsVolumePuncturedTorusBundles/receipt.json",
-      "source_sha256": "86ded2fc5cd1b90df8ed4c5c721ee62ea90ef123f800411c6679c7eec4f620b8",
+      "source_sha256": "e719970a96465dabce920b33f7d92a3389852a74bae817f1d372d09eb89e941d",
       "source_lines": 10512,
       "reader_sha256": "3b7c800f024b6a483c3c1b7554f1157174bc226a658ed699e5d497e6bac8aeed",
       "reader_lines": 9779,

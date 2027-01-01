@@ -231,7 +231,7 @@ Proof. A positive word containing both letters has trace >= 3 (Lemma 11 below), 
 
 *The all-ones window.* For s = (1,1,1,1,1,1) all weights are 1, T = 0, E = 0, last = first = 1, so V(s) = F(1,1,1) = 3 Lob(pi/3) = v_tet by (F1). Also u(1,1) = 1 + 1/(1 + 1/g) = 1 + 1/g = g, because 1 + 1/g = g; by Lemma 7(c) e(s) = log g. So cost(s) = v_tet - c0 log g = 0 exactly, and the two values of phi in (C3) are equal.
 
-*Summation.* As c0 > 0, vol(M_A) - c0 log lambda(A) <= sum_{i=1}^n cost(w_i). The last five entries of w_i are the first five entries of w_{i+1}, and w_{i+n} = w_i, so the sum over i = 1, ..., n of phi(first five of w_i) - phi(last five of w_i) is 0. Adding it, the i-th term is 0 for the all-ones window (1,1,1,1,1,1) and at most -1/200 for every other window, by (C3). QED
+*Summation.* As c0 > 0, vol(M_A) - c0 log lambda(A) <= sum_{i=1}^n cost(w_i). The last five entries of w_i are the first five entries of w_{i+1}, and w_{i+n} = w_i, so the sum over i = 1, ..., n of phi(first five of w_i) - phi(last five of w_i) is 0. Adding it, the i-th term is 0 for the all-ones window (1,1,1,1,1,1) and at most -1/200 for every other window, by (C3). The other constant windows, such as (2,2,2,2,2,2) for the word R^2 L^2, are among the latter: there the two values of phi cancel and (C3) says cost(s) <= -1/200. So the sum is at most -N'/200. QED
 
 If n < 6 a window wraps around the cyclic word more than once. Only n-periodicity was used, so nothing changes.
 
@@ -243,7 +243,7 @@ Proof. A product [[p,q],[r,s]] of matrices L and R (possibly empty) has q, r >= 
 
 Let A in SL(2,Z) with |trace A| >= 3.
 
-**Sign.** By (G4), M_A and M_{-A} are hyperbolic. The matrix -I acts on T and commutes with A, and (-A)^2 = A^2, so M_{A^2} is a double cover of both M_A and M_{-A}. Volume is multiplicative in finite covers (the pulled-back metric is complete, and the metric is unique). Hence vol(M_{-A}) = vol(M_{A^2})/2 = vol(M_A). Also lambda(-A) = lambda(A). The condition "conjugate in GL(2,Z) to plus or minus a positive power of LR" is the same for A and -A. So we may assume trace A >= 3; then both eigenvalues are positive.
+**Sign.** By (G4), M_A and M_{-A} are hyperbolic. The matrix -I acts on T and commutes with A, and (-A)^2 = A^2, so M_{A^2} is a double cover of both M_A and M_{-A}. Volume is multiplicative in finite covers (the pulled-back metric is complete, and the metric is unique). Hence vol(M_{-A}) = vol(M_{A^2})/2 = vol(M_A). Also lambda(-A) = lambda(A), because the eigenvalues of -A are the negatives of those of A and lambda is the larger of their absolute values. The condition "conjugate in GL(2,Z) to plus or minus a positive power of LR" is the same for A and -A. So we may assume trace A >= 3; then both eigenvalues are positive.
 
 **Inequality and strictness.** By (G1), A is conjugate in SL(2,Z) to a positive word containing both letters. Theorem 10 gives vol(M_A) <= c0 log lambda(A) - N'/200. If some a_i >= 2, then w_i is not constant equal to 1, so N' >= 1 and the inequality is strict.
 
