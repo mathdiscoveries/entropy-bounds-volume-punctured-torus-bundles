@@ -116,9 +116,9 @@ sources:
     id: "https://arxiv.org/abs/math/0612138"
     type: paper
     location: "Theorem 1.1, J. Differential Geom. 78 (2008) 429-464"
-    relationship: adapts
+    relationship: background
     author_endorsement: n/a
-    note: "Volume bounds for long Dehn fillings. The first written proof of parts (C) and (D), in sources/proof.md, uses them for powers of a braid. The companion paper and the Lean proof do not. In Lean, c0_le_of_bound, tendsto_volume_weave and exists_five_braids take the lower bound of the volume from the hypothesis FKPThreeBraidVolume, a theorem of the same authors on closed 3-braids, and exists_five_braids also uses a double cover."
+    note: "Background only: no step of the Lean proof uses this theorem. It gives volume bounds for long Dehn fillings. The first written proof of parts (C) and (D), in sources/proof.md, uses them for powers of a braid. The companion paper and the Lean proof do not. In Lean, c0_le_of_bound, tendsto_volume_weave and exists_five_braids take the lower bound of the volume from the hypothesis FKPThreeBraidVolume, a theorem of the same authors on closed 3-braids, and exists_five_braids also uses a double cover."
   - title: "Alexander polynomial, finite type invariants and volume of hyperbolic knots"
     authors: ["Efstratia Kalfagianni"]
     id: "https://doi.org/10.2140/agt.2004.4.1111"
@@ -172,9 +172,9 @@ sources:
     id: "https://arxiv.org/abs/math/9801045"
     type: paper
     location: "Theorem 0.1, arXiv:math/9801045"
-    relationship: adapts
+    relationship: background
     author_endorsement: n/a
-    note: "Hyperbolicity of mapping tori of pseudo-Anosov maps. The proof of part (D) in sources/proof.md uses it to show that the mapping torus of its 5-braid is hyperbolic. The companion paper and the Lean proof do not. Lean proves exists_five_braids with other 5-braids: by fiveWord_volume, the complements of their closures have twice the volume of hyperbolic complements of closed 3-braids."
+    note: "Background only: no step of the Lean proof uses this theorem. It gives the hyperbolicity of mapping tori of pseudo-Anosov maps. The proof of part (D) in sources/proof.md uses it to show that the mapping torus of its 5-braid is hyperbolic. The companion paper and the Lean proof do not. Lean proves exists_five_braids with other 5-braids: by fiveWord_volume, the complements of their closures have twice the volume of hyperbolic complements of closed 3-braids."
   - title: "Braids, Links, and Mapping Class Groups"
     authors: ["Joan S. Birman"]
     id: "https://doi.org/10.1515/9781400881420"
